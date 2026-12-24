@@ -1,19 +1,19 @@
 # Execution Layer Overview
 
-Execution Layer یا EL مسئول اجرای تراکنش‌ها و محاسبه تغییرات وضعیت حساب‌ها و قراردادهای هوشمند است.
+The Execution Layer (EL) is responsible for executing transactions and computing changes to account and smart contract state.
 
-## مسئولیت‌ها
+## Responsibilities
 
-- دریافت و انتشار تراکنش‌ها از طریق شبکه همتابه‌همتا.
-- بررسی اعتبار تراکنش در سطح Execution.
-- اجرای bytecode قراردادها در EVM.
-- محاسبه gas و تغییرات state.
-- ساخت و اعتبارسنجی Execution Payload.
-- ارائه Execution JSON-RPC به برنامه‌ها.
+- Receive and propagate transactions through the peer-to-peer network.
+- Validate transactions according to Execution rules.
+- Execute smart contract bytecode in the EVM.
+- Calculate gas usage and state changes.
+- Build and validate Execution Payloads.
+- Expose the Execution JSON-RPC API to applications.
 
-## ورودی و خروجی مفهومی
+## Conceptual Inputs and Outputs
 
-ورودی اصلی اجرای یک بلاک، parent state و فهرست تراکنش‌هاست. اجرای ترتیبی تراکنش‌ها state جدید و receiptها را تولید می‌کند. نتیجه با قواعد پروتکل و commitmentهای بلاک بررسی می‌شود.
+The main inputs for executing a block are the parent state and the block's transaction list. Executing the transactions in order produces a new state and transaction receipts. The result is checked against protocol rules and the block's commitments.
 
 ```mermaid
 flowchart LR
@@ -25,6 +25,6 @@ flowchart LR
   S --> H[State Root]
 ```
 
-## EL به‌تنهایی چه کاری انجام نمی‌دهد؟
+## What the EL Does Not Do on Its Own
 
-در شبکه پس از The Merge، Execution Client به‌تنهایی تصمیم نهایی درباره زنجیره canonical را بر اساس اجماع Proof of Stake نمی‌گیرد. این مسئولیت در Consensus Layer قرار دارد و دو کلاینت با Engine API هماهنگ می‌شوند.
+In post-Merge Ethereum, an Execution Client does not independently determine the canonical chain using Proof of Stake consensus. That responsibility belongs to the Consensus Layer. The two clients coordinate through the Engine API.
