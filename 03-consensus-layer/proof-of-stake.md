@@ -1,16 +1,16 @@
 # Proof of Stake
 
-اتریوم از Proof of Stake برای انتخاب پیشنهاددهندگان بلاک و وزن‌دهی به رأی‌های اجماع استفاده می‌کند.
+Ethereum uses Proof of Stake to select block proposers and determine the weight of consensus votes.
 
-## نقش Validatorها
+## The Role of Validators
 
-Validatorها با سپرده‌گذاری ETH و اجرای نرم‌افزار Validator می‌توانند وظایفی مانند پیشنهاد بلاک یا ارسال attestation را انجام دهند. رفتار نادرست یا عدم انجام برخی وظایف ممکن است طبق قواعد پروتکل پیامد اقتصادی داشته باشد.
+Validators participate by depositing ETH and running validator software. Their duties can include proposing blocks and submitting attestations. Incorrect behavior or failure to perform certain duties may have economic consequences under the protocol rules.
 
-## وظایف اصلی
+## Core Duties
 
-- **Proposer:** در slot انتخاب‌شده، بلاک پیشنهاد می‌دهد.
-- **Attester:** درباره بلاک و checkpointها رأی امضاشده ارسال می‌کند.
+- **Proposer:** Proposes a block for an assigned slot.
+- **Attester:** Submits a signed vote concerning the block and checkpoints.
 
-## نکته
+## Important Distinction
 
-Consensus Client قواعد اجماع را اجرا می‌کند؛ Validator Client کلیدها و امضای پیام‌های مربوط به Validator را مدیریت می‌کند. این دو نقش نرم‌افزاری را نباید یکی دانست.
+The Consensus Client implements the consensus rules. The Validator Client manages validator keys and signs messages associated with validator duties. These are separate software responsibilities.
