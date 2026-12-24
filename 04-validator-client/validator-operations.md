@@ -1,16 +1,16 @@
 # Validator Operations
 
-اجرای Validator یک عملیات زیرساختی حساس و مستمر است.
+Operating a validator is a sensitive, continuous infrastructure responsibility.
 
-## چک‌لیست عملیاتی
+## Operational Checklist
 
-- نسخه‌های سازگار Execution و Consensus Client را بررسی کنید.
-- همگام‌سازی و سلامت هر دو کلاینت را پایش کنید.
-- از کلیدهای Validator محافظت کنید و دسترسی‌ها را محدود نگه دارید.
-- از اجرای هم‌زمان ناخواسته یک کلید در چند محل جلوگیری کنید.
-- لاگ‌ها، metrics، اتصال شبکه و فضای ذخیره‌سازی را پایش کنید.
-- پیش از ارتقا، release notes و راهنمای migration را بخوانید.
+- Verify that the Execution and Consensus Client versions are compatible.
+- Monitor synchronization and the health of both clients.
+- Protect validator keys and keep access restricted.
+- Prevent the unintended simultaneous use of the same validator key in multiple locations.
+- Monitor logs, metrics, network connectivity, and disk capacity.
+- Read release notes and migration guides before upgrading.
 
-## اصل مهم
+## Key Principle
 
-پیکربندی دقیق به کلاینت و محیط اجرا وابسته است؛ این صفحه راهنمای عمومی است و جایگزین runbook رسمی کلاینت نیست.
+Exact configuration depends on the client and deployment environment. This page is a general guide and does not replace the official operational runbook for a specific client.
