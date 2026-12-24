@@ -14,4 +14,4 @@ sequenceDiagram
   C->>C: Include in consensus block
 ```
 
-این نمودار ساده‌شده است؛ gossip، انتخاب تراکنش و سازوکارهای builder جزئیات بیشتری دارند.
+This diagram is simplified. Transaction gossip, transaction selection, and builder-related mechanisms involve additional details.
