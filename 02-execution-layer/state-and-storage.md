@@ -1,28 +1,28 @@
 # Execution State and Storage
 
-Execution State نمایانگر وضعیت حساب‌ها در اتریوم است. اجرای تراکنش‌ها این وضعیت را تغییر می‌دهد.
+The Execution State represents the state of Ethereum accounts. Transaction execution changes this state.
 
 ## Account State
 
-هر حساب در مدل state اتریوم با داده‌هایی از جمله موارد زیر شناخته می‌شود:
+Each account in Ethereum's state model is represented by data that includes:
 
-- nonce
-- balance
-- storageRoot
-- codeHash
+- Nonce
+- Balance
+- Storage root
+- Code hash
 
-حساب‌های دارای کد، منطق قرارداد هوشمند را اجرا می‌کنند؛ حساب‌های معمولی نیز می‌توانند تراکنش امضا و ارسال کنند.
+Accounts with code execute smart contract logic. Externally owned accounts can sign and send transactions.
 
 ## State Trie
 
-اتریوم از ساختارهای درختی مبتنی بر Merkle Patricia Trie برای commitment به داده‌های state استفاده می‌کند. State Root در header بلاک، تعهد رمزنگاری‌شده‌ای به state مربوط به آن بلاک است.
+Ethereum uses data structures based on the Merkle Patricia Trie to commit to state data. The State Root in a block header is a cryptographic commitment to the state associated with that block.
 
-## Storage با Memory متفاوت است
+## Storage Is Different from Memory
 
-- **Memory:** موقت و وابسته به اجرای فعلی.
-- **Storage:** پایدار و بخشی از وضعیت قرارداد.
-- **Calldata:** داده ورودی فراخوانی که معمولاً فقط خواندنی است.
+- **Memory:** Temporary data used during the current execution.
+- **Storage:** Persistent contract data that is part of the contract's state.
+- **Calldata:** Input data supplied to a call, which is generally read-only during execution.
 
-## چرا این موضوع مهم است؟
+## Why Does This Matter?
 
-درک state و storage برای فهم اجرای EVM، gas، state root، sync و رفتار کلاینت‌ها ضروری است.
+Understanding state and storage is essential for understanding EVM execution, gas costs, state roots, synchronization, and client behavior.
