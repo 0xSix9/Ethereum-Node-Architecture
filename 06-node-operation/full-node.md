@@ -1,11 +1,12 @@
 # Full Node
 
-Full Node داده‌های لازم برای اعتبارسنجی زنجیره و دنبال‌کردن وضعیت جاری را نگه می‌دارد.
+A Full Node stores the data required to validate the chain and follow its current state.
 
-## ویژگی‌ها
-- مشارکت در شبکه P2P و دریافت بلاک‌ها.
-- اعتبارسنجی داده‌ها طبق قواعد پروتکل.
-- نگهداری state جاری و داده‌های موردنیاز کلاینت.
-- ارائه API در صورت فعال بودن endpointها.
+## Characteristics
 
-Full Node لزوماً تمام stateهای تاریخی را نگه نمی‌دارد؛ pruning به کلاینت و پیکربندی وابسته است. Full Node بدون Validator Client نیز قابل اجراست.
+- Participates in the P2P network and receives blocks.
+- Validates data according to protocol rules.
+- Maintains the current state and other data required by the client.
+- Can expose APIs when the relevant endpoints are enabled.
+
+A Full Node does not necessarily retain every historical state. Pruning behavior depends on the client and its configuration. A Full Node can also run without a Validator Client.
