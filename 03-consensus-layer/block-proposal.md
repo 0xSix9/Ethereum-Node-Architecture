@@ -1,14 +1,14 @@
 # Block Proposal
 
-در Proof of Stake، برای هر slot طبق قواعد پروتکل یک Validator به‌عنوان proposer انتخاب می‌شود.
+In Proof of Stake, a validator is selected as the proposer for each slot according to the protocol rules.
 
-## جریان مفهومی
+## Conceptual Flow
 
-1. Consensus Client وضعیت اجماع و وظیفه proposer را دنبال می‌کند.
-2. Validator Client وظیفه مربوطه را دریافت و پیام لازم را امضا می‌کند.
-3. proposer داده‌های اجماع و Execution Payload مناسب را در بلاک قرار می‌دهد.
-4. بلاک از طریق شبکه اجماع منتشر می‌شود.
-5. سایر نودها آن را از نظر قواعد اجماع و Execution بررسی می‌کنند.
+1. The Consensus Client follows the consensus state and identifies the proposer duty.
+2. The Validator Client receives the relevant duty and signs the required message.
+3. The proposer includes consensus data and an appropriate Execution Payload in the block.
+4. The block is broadcast through the consensus network.
+5. Other nodes validate it against both consensus and execution rules.
 
 ```mermaid
 flowchart TD
@@ -19,6 +19,6 @@ flowchart TD
   B --> N[Broadcast and validation]
 ```
 
-## محدودیت مدل
+## Scope of This Diagram
 
-این نمودار مسیر پایه را نشان می‌دهد. جزئیات انتخاب payload، builderها و proposer-builder separation در پیاده‌سازی و نسخه‌های پروتکل می‌تواند پیچیده‌تر باشد.
+This diagram shows the basic flow. Payload selection, builders, and proposer-builder separation can make the actual process more complex.
