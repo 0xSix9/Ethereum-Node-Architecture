@@ -1,8 +1,8 @@
 # Execution Clients
 
-Execution Client نرم‌افزاری است که قواعد Execution اتریوم را پیاده‌سازی می‌کند. کلاینت‌های مختلف باید در برابر ورودی یکسان، مطابق مشخصات پروتکل رفتار سازگار داشته باشند.
+An Execution Client is software that implements Ethereum's Execution rules. Different clients are expected to behave consistently with the protocol specifications when given the same valid inputs.
 
-## نمونه‌های شناخته‌شده
+## Common Implementations
 
 | Client | Repository |
 |---|---|
@@ -12,10 +12,10 @@ Execution Client نرم‌افزاری است که قواعد Execution اتری
 | Erigon | https://github.com/erigontech/erigon |
 | Reth | https://github.com/paradigmxyz/reth |
 
-## چرا چند پیاده‌سازی وجود دارد؟
+## Why Are There Multiple Implementations?
 
-تنوع کلاینت‌ها وابستگی شبکه به یک کدبیس واحد را کاهش می‌دهد. تفاوت در زبان برنامه‌نویسی، معماری ذخیره‌سازی، عملکرد و ابزارهای عملیاتی می‌تواند انتخاب کلاینت را برای اپراتورها متفاوت کند.
+Client diversity reduces the network's dependence on a single codebase. Differences in programming language, storage architecture, performance, and operational tooling may make one client more suitable than another for a particular operator.
 
-## نکته عملیاتی
+## Operational Considerations
 
-قبل از انتخاب کلاینت، مستندات رسمی همان پروژه را برای سخت‌افزار، pruning، روش sync، نسخه‌های پشتیبانی‌شده و تنظیمات API بررسی کنید. وجود چند کلاینت به معنی سازگاری کامل تمام گزینه‌ها یا برابری عملکرد آن‌ها نیست.
+Before choosing a client, consult its official documentation for hardware requirements, pruning behavior, synchronization options, supported releases, and API configuration. Multiple implementations do not imply that every option is interchangeable or has identical performance.
