@@ -1,20 +1,21 @@
 # EVM Overview
 
-Ethereum Virtual Machine یا EVM محیط اجرای deterministic قراردادهای هوشمند اتریوم است.
+The Ethereum Virtual Machine (EVM) is the deterministic execution environment for Ethereum smart contracts.
 
-## مفاهیم اصلی
+## Core Concepts
 
-- **Bytecode:** دستورالعمل‌هایی که پس از compile شدن قرارداد تولید می‌شوند.
-- **Opcode:** دستورهای سطح پایین EVM مانند ADD، SLOAD و CALL.
-- **Stack:** ساختار اصلی نگهداری مقادیر موقت در اجرای opcodeها.
-- **Memory:** فضای موقت اجرای یک message call.
-- **Storage:** داده پایدار قرارداد که در state ذخیره می‌شود.
-- **Gas:** واحد اندازه‌گیری هزینه محاسبات و منابع.
+- **Bytecode:** The instructions produced when a smart contract is compiled.
+- **Opcode:** A low-level EVM instruction, such as ADD, SLOAD, or CALL.
+- **Stack:** The primary data structure used to hold temporary values during opcode execution.
+- **Memory:** Temporary data space used during a message call.
+- **Storage:** Persistent contract data that is part of the blockchain state.
+- **Gas:** The unit used to measure computational and resource costs.
 
-## رابطه EVM با Execution Client
+## The EVM and the Execution Client
 
-EVM بخشی از منطق اجرای Execution Client است، نه یک کلاینت مستقل شبکه. Execution Client تراکنش را اعتبارسنجی و محیط اجرای مناسب را فراهم می‌کند؛ EVM دستورهای قرارداد را اجرا می‌کند و نتیجه در state اعمال می‌شود.
+The EVM is part of an Execution Client's execution logic; it is not an independent network client. The Execution Client validates a transaction and provides the execution environment. The EVM executes the contract instructions, and the resulting changes are applied to state.
 
-## منابع
+## References
+
 - [Ethereum Virtual Machine](https://ethereum.org/en/developers/docs/evm/)
-- [Execution specifications](https://github.com/ethereum/execution-specs)
+- [Execution Specifications](https://github.com/ethereum/execution-specs)
