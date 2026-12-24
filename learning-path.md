@@ -48,6 +48,7 @@ Read:
 6. [Finality](03-consensus-layer/finality.md)
 7. [Sync Committees](03-consensus-layer/sync-committees.md)
 8. [Block Proposal](03-consensus-layer/block-proposal.md)
+9. [Proposer-Builder Separation](03-consensus-layer/proposer-builder-separation.md)
 
 **Checkpoint:** distinguish head selection from checkpoint finality. Explain what an attestation votes for and how the same message contributes to two different consensus mechanisms.
 

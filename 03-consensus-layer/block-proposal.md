@@ -30,6 +30,8 @@ A validator may use external block-building infrastructure such as MEV-Boost. In
 
 The proposer-builder workflow changes who constructs the execution payload, but the resulting Beacon block still has to satisfy the consensus rules and its execution payload must be valid. External builders and relays introduce additional trust, availability, censorship, and operational considerations.
 
+For the roles and blinded-block workflow, see [Proposer-Builder Separation](proposer-builder-separation.md).
+
 ## What peers verify
 
 Receiving peers process the block under consensus rules and validate the execution payload through their EL. A correctly signed proposer message alone does not make an invalid execution payload valid.
@@ -53,5 +55,6 @@ flowchart TD
 ## Further reading
 
 - [Engine API Workflows](../05-client-communication/engine-api-workflows.md)
+- [Proposer-Builder Separation](proposer-builder-separation.md)
 - [MEV-Boost](https://github.com/flashbots/mev-boost)
 - [Consensus Specifications](https://github.com/ethereum/consensus-specs)

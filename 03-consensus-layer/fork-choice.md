@@ -8,7 +8,7 @@ Ethereum's Proof of Stake design is commonly called **Gasper**, combining LMD-GH
 
 ## 1. LMD-GHOST: selecting the head
 
-LMD-GHOST means **Latest Message Driven — Greediest Heaviest Observed SubTree**.
+LMD-GHOST means **Latest Message Driven — Greedy Heaviest Observed SubTree**.
 
 At a high level:
 1. Validators send attestations that include a vote for a Beacon block root.
