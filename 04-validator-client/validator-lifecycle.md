@@ -1,15 +1,15 @@
 # Validator Lifecycle
 
-چرخه عمر Validator از آماده‌سازی کلید و فعال‌سازی تا انجام وظایف و در نهایت خروج از اعتبارسنجی ادامه دارد.
+A validator's lifecycle begins with key preparation and activation, continues through its assigned duties, and eventually may end with an exit from validation.
 
-## مراحل مفهومی
+## Conceptual Stages
 
-1. تولید یا واردکردن کلید Validator طبق روش رسمی.
-2. تأمین سپرده و انجام فرایند فعال‌سازی.
-3. همگام‌سازی Consensus Client و آماده‌شدن Validator Client.
-4. انجام وظایف proposal و attestation در زمان‌های تعیین‌شده.
-5. در صورت نیاز، درخواست خروج و دنبال‌کردن فرایند خروج طبق قواعد شبکه.
+1. Generate or import validator keys using an official method.
+2. Fund the required deposit and complete the activation process.
+3. Synchronize the Consensus Client and prepare the Validator Client.
+4. Perform proposal and attestation duties at the assigned times.
+5. When required, initiate an exit and follow the network's exit process.
 
-## توجه
+## Important Note
 
-شرایط فعال‌سازی، صف‌ها، زمان‌بندی و قواعد خروج می‌توانند با نسخه پروتکل تغییر کنند. برای عملیات واقعی، اسناد به‌روز Ethereum و کلاینت انتخابی مرجع هستند.
+Activation requirements, queues, timing, and exit rules may change with protocol upgrades. For real operations, use the latest Ethereum documentation and the documentation for the selected client.
