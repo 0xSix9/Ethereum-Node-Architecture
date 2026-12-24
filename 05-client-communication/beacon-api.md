@@ -1,13 +1,17 @@
 # Beacon API
 
-Beacon API رابط HTTP برای تعامل با Consensus Client است.
+The Beacon API is an HTTP interface for interacting with a Consensus Client.
 
-## کاربردها
-- دریافت وضعیت Beacon Chain و اطلاعات بلاک‌ها و epochها.
-- بررسی وضعیت Validatorها.
-- ارسال برخی پیام‌های اجماع مطابق endpointهای تعریف‌شده.
+## Common Use Cases
 
-## تفاوت با Execution JSON-RPC
-Execution JSON-RPC برای داده‌ها و عملیات Execution است؛ Beacon API برای داده‌ها و عملیات Consensus. هر دو API هستند و نباید با لایه‌های معماری اشتباه گرفته شوند.
+- Retrieve Beacon Chain status and information about blocks and epochs.
+- Check validator status.
+- Submit certain consensus messages through the endpoints defined by the API.
 
-مرجع: [Ethereum Beacon APIs](https://github.com/ethereum/beacon-APIs)
+## Beacon API vs. Execution JSON-RPC
+
+Execution JSON-RPC exposes Execution data and operations. The Beacon API exposes Consensus data and operations. Both are APIs; neither should be confused with an architectural layer.
+
+## Reference
+
+- [Ethereum Beacon APIs](https://github.com/ethereum/beacon-APIs)
