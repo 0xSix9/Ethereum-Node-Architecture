@@ -51,6 +51,7 @@ The following upstream repositories were checked at the stated commits. These ar
 | Consensus Specifications | [e9ff03a](https://github.com/ethereum/consensus-specs/commit/e9ff03ac36e5e4fe834503e790dad511368c69a6) | 24 December 2026 |
 | Execution APIs | [074c220](https://github.com/ethereum/execution-apis/commit/074c220c6a19b89f5c75642c23a44e036c35a60c) | 15 December 2026 |
 | Execution Specifications | [a7c0f8f](https://github.com/ethereum/execution-specs/commit/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58) | 23 December 2026 |
+| Ethereum Network Specifications | [42ceb27](https://github.com/ethereum/network-specs/commit/42ceb27d730e562009d3a18dd0737e334623f356) | 23 December 2026 |
 
 ## Primary status references
 
