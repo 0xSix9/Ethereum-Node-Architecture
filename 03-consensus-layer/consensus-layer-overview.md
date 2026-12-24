@@ -1,19 +1,20 @@
 # Consensus Layer Overview
 
-Consensus Layer یا CL مسئول هماهنگی نودها بر سر زنجیره canonical اتریوم و اجرای قواعد Proof of Stake است.
+The Consensus Layer (CL) coordinates agreement among Ethereum nodes on the canonical chain and applies the network's Proof of Stake rules.
 
-## مسئولیت‌ها
+## Responsibilities
 
-- دنبال‌کردن Beacon Chain.
-- مدیریت fork choice.
-- پردازش block proposal و attestations.
-- محاسبه checkpointها و finality.
-- هماهنگی با Execution Layer برای اطمینان از معتبر بودن بخش اجرایی بلاک.
+- Follow the Beacon Chain.
+- Manage fork choice.
+- Process block proposals and attestations.
+- Calculate checkpoints and finality.
+- Coordinate with the Execution Layer to ensure that a block's execution payload is valid.
 
-## تعامل با EL
+## Interaction with the EL
 
-Consensus Client از Engine API برای درخواست ساخت یا اعتبارسنجی Execution Payload استفاده می‌کند. CL درباره اجماع تصمیم می‌گیرد؛ EL صحت اجرای تراکنش‌ها را طبق قواعد Execution بررسی می‌کند.
+The Consensus Client uses the Engine API to request the construction or validation of an Execution Payload. The CL is responsible for consensus decisions, while the EL checks transaction execution according to the Execution rules.
 
-## منابع
-- [Consensus specifications](https://github.com/ethereum/consensus-specs)
-- [Ethereum Proof-of-Stake](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/)
+## References
+
+- [Consensus Specifications](https://github.com/ethereum/consensus-specs)
+- [Ethereum Proof of Stake](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/)
