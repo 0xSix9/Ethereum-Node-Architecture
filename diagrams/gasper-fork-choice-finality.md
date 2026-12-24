@@ -32,4 +32,4 @@ The fork-choice algorithm recursively selects the heaviest eligible subtree base
 
 Casper FFG uses supermajority links between source and target checkpoints to justify and finalize checkpoints. The diagram is a conceptual separation of roles, not executable pseudocode.
 
-**Sources:** [Gasper overview](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/) and [Consensus Fork Choice specification](https://github.com/ethereum/consensus-specs/tree/master/specs/phase0/fork-choice).
+**Sources:** [Gasper overview](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/) and [Consensus Fork Choice specification](https://github.com/ethereum/consensus-specs/tree/master/specs/phase0/fork-choice.md).
