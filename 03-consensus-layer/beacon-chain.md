@@ -1,16 +1,17 @@
 # Beacon Chain
 
-Beacon Chain زنجیره اجماع Proof of Stake اتریوم است. این زنجیره اطلاعات لازم برای هماهنگی Validatorها، slotها، epochها، رأی‌ها و وضعیت اجماع را مدیریت می‌کند.
+The Beacon Chain is Ethereum's Proof of Stake consensus chain. It manages the information required to coordinate validators, slots, epochs, votes, and consensus state.
 
-## Slot و Epoch
+## Slots and Epochs
 
-- هر **slot** یک بازه زمانی پروتکلی برای فرصت پیشنهاد بلاک است.
-- هر **epoch** از مجموعه‌ای از slotها تشکیل می‌شود.
-- Validatorها بر اساس قواعد پروتکل برای وظایف مشخص در slotها و epochها انتخاب می‌شوند.
+- A **slot** is a protocol-defined time interval that provides an opportunity for a block to be proposed.
+- An **epoch** consists of a set of slots.
+- Validators are assigned specific duties for slots and epochs according to the protocol rules.
 
-## نقش Beacon Block
+## The Role of a Beacon Block
 
-Beacon Block داده‌های اجماع را حمل می‌کند و می‌تواند به Execution Payload مربوط به همان بلاک ارجاع دهد. بنابراین در معماری پس از The Merge، بلاک اجماع و payload اجرایی مفاهیم مرتبط اما متمایزند.
+A Beacon Block carries consensus data and can reference the Execution Payload associated with that block. In the post-Merge architecture, the consensus block and the execution payload are related but distinct concepts.
 
-## منابع
-- [Consensus specifications](https://github.com/ethereum/consensus-specs)
+## Reference
+
+- [Consensus Specifications](https://github.com/ethereum/consensus-specs)
