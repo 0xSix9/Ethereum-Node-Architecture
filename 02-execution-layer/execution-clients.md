@@ -25,18 +25,6 @@ Important areas of agreement include:
 - execution payload validation;
 - JSON-RPC and Engine API behavior required by the relevant specifications.
 
-## Client diversity and correlated risk
-
-Client diversity reduces dependence on one implementation's bugs, operational assumptions, or release process. It is not a guarantee against all failures: multiple clients can share a mistaken interpretation, dependency, infrastructure provider, or configuration.
-
-When evaluating diversity, distinguish:
-- **EL diversity:** independent execution implementations validating the same execution rules.
-- **CL diversity:** independent consensus implementations processing the same Beacon Chain rules.
-- **Operator diversity:** independent organizations, infrastructure, and network paths.
-- **Version diversity:** different releases, which can reduce some correlated defects but can also create compatibility and upgrade risks.
-
-A healthy deployment should use compatible, supported EL and CL releases and follow their documented pairing requirements. Do not assume any arbitrary combination of versions is safe.
-
 ## Protocol rules versus client behavior
 
 The execution specifications define the protocol-level transition rules. A client's txpool pricing, replacement thresholds, database schema, caching, synchronization strategy, command-line flags, and metrics are implementation or operational details unless a specification explicitly standardizes them.
@@ -50,8 +38,7 @@ Start with one client, then compare another implementation:
 2. Trace payload validation from the Engine API handler into execution.
 3. Locate EVM execution and state transition.
 4. Find how the client persists state and handles pruning.
-5. Trace execution P2P negotiation and the ETH / SNAP capabilities.
-6. Compare the observed behavior with the relevant fork-specific execution spec.
+5. Compare the observed behavior with the relevant fork-specific execution spec.
 
 ## References
 

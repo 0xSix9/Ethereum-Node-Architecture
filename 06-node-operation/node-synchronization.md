@@ -15,14 +15,6 @@ Execution clients support different synchronization strategies. Snapshot- or sta
 
 Historical state retention is separate from the initial synchronization strategy. A full node may synchronize using a recent state snapshot and then prune historical state that it does not need.
 
-## ETH and SNAP
-
-The execution P2P network uses ETH for chain status, block data, and transaction exchange. The optional SNAP protocol is a companion used for bulk state snapshot transfer. SNAP responses must be verified against authenticated state roots; a peer is a source of data, not a trust anchor.
-
-The SNAP specification is versioned. Its Amsterdam-specific v2 design adds BAL-based catch-up while the pivot advances and fork-aware recovery across a reorganization. Do not generalize this behavior to clients or networks that support only an earlier SNAP version.
-
-See [Execution Network](../07-networking/execution-network.md) and [SNAP Protocol](../02-execution-layer/snap-protocol.md).
-
 ## Consensus-layer synchronization
 
 Consensus clients download and verify Beacon Chain data and state. Some deployments use checkpoint sync to accelerate startup from a trusted recent checkpoint. This is an operational bootstrap choice and must be understood in the context of Ethereum's Proof of Stake weak-subjectivity model.
@@ -54,7 +46,5 @@ Check:
 
 - [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
 - [Consensus Specifications](https://github.com/ethereum/consensus-specs)
-- [Ethereum SNAP Protocol](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)
-- [Ethereum ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)
 - [Geth documentation](https://geth.ethereum.org/docs)
 - [Lighthouse documentation](https://lighthouse-book.sigmaprime.io/)
