@@ -1,18 +1,19 @@
 # Attestations
 
-Attestation پیام امضاشده Validator است که اطلاعات رأی او را درباره وضعیت زنجیره و checkpointها منتقل می‌کند.
+An attestation is a signed validator message that communicates a vote about the chain and its checkpoints.
 
-## چرا Attestation مهم است؟
+## Why Are Attestations Important?
 
-رأی‌های Validatorها در fork choice و محاسبه finality نقش دارند. وزن رأی‌ها با stake مربوط به Validatorها مرتبط است.
+Validator votes contribute to fork choice and finality calculations. The weight of these votes is related to the stake associated with the validators.
 
-## اجزای مفهومی
+## Conceptual Components
 
-Attestation شامل داده‌ای درباره slot، committee، رأی به head و رأی‌های checkpoint است؛ ساختار دقیق آن در Consensus Specs تعریف می‌شود.
+An attestation contains data about a slot, committee, a vote for the head, and checkpoint votes. Its exact structure is defined in the Consensus Specifications.
 
-## مسیر کلی
+## High-Level Flow
 
-Validator Client وظیفه را از Consensus Client دریافت می‌کند، داده را امضا می‌کند و پیام امضاشده برای انتشار به Consensus Client بازگردانده می‌شود.
+The Validator Client receives a duty from the Consensus Client, signs the required data, and returns the signed message to the Consensus Client for publication.
 
-## منبع
-- [Ethereum Consensus Specs](https://github.com/ethereum/consensus-specs)
+## Reference
+
+- [Ethereum Consensus Specifications](https://github.com/ethereum/consensus-specs)
