@@ -164,6 +164,7 @@ See [Protocol and Fork Status](../protocol-status.md) for network status and sou
 
 Use the focused diagrams:
 - [Transaction Flow](transaction-flow.md)
+- [Block Import and Chain Reorganization](block-import-and-reorganization.md)
 - [Engine API Workflows](engine-api-workflows.md)
 - [Block Production Flow](block-production-flow.md)
 - [PeerDAS Data Availability](peer-das-data-availability.md)

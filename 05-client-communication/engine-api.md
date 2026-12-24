@@ -66,7 +66,7 @@ Therefore, `engine_exchangeTransitionConfigurationV1` is historical/deprecated a
 There are two important conceptual paths:
 
 1. **Payload construction:** the CL sends fork-choice state and payload attributes with `engine_forkchoiceUpdated`; if the EL starts a build, it returns a payload ID; the CL later calls `engine_getPayload`.
-2. **Payload validation:** when the CL receives a Beacon block containing an execution payload, it submits that payload using `engine_newPayload`. The EL validates it and returns a status such as `VALID`, `INVALID`, or `SYNCING` (the precise response model is versioned).
+2. **Payload validation:** when the CL receives a Beacon block containing an execution payload, it submits that payload using `engine_newPayload`. The EL validates it and returns a versioned payload status: `VALID`, `INVALID`, `SYNCING`, or `ACCEPTED` where defined. `ACCEPTED` is not fully validated and must not be treated as `VALID`.
 
 These methods can occur in larger state-dependent workflows, but they must not be presented as a universal `newPayload → forkchoiceUpdated → getPayload` sequence. See [Engine API Workflows](engine-api-workflows.md).
 
@@ -75,6 +75,12 @@ These methods can occur in larger state-dependent workflows, but they must not b
 A fork-choice update communicates the CL's view of the execution payload chain, including head, safe, and finalized execution block hashes. When the CL intends the EL to build a payload, it supplies fork-dependent payload attributes such as timestamp, randomness, fee recipient, and other attributes introduced by later upgrades.
 
 A successful fork-choice update does not itself return the complete execution payload. It may return a payload identifier that is later used with `engine_getPayload`.
+
+### Payload-validation status is not fork-choice status
+
+For `engine_newPayloadVx`, the versioned payload-status model includes `VALID`, `INVALID`, `SYNCING`, and `ACCEPTED` where the active method defines them. `latestValidHash` identifies the latest known valid ancestor on the payload branch; it does not establish canonicality. The Paris V1 status model additionally defines `INVALID_BLOCK_HASH`; consult the response definition for the exact method version rather than assuming every version has an identical enum.
+
+For `engine_forkchoiceUpdatedVx`, the response status set is narrower: `VALID`, `INVALID`, or `SYNCING`. This method communicates the CL's selected execution head plus safe and finalized hashes; it is not another payload-validation vote. See [Block Import and Validation](../02-execution-layer/block-import.md) and [Chain Reorganizations](../03-consensus-layer/chain-reorganizations.md).
 
 ## Authentication and network boundary
 
@@ -92,4 +98,6 @@ An EL–CL pair is not a generic plug-and-play HTTP integration: the clients mus
 
 - [Execution APIs — Engine API fork specifications](https://github.com/ethereum/execution-apis/tree/074c220c6a19b89f5c75642c23a44e036c35a60c/src/engine)
 - [Engine API common definitions and versioning](https://github.com/ethereum/execution-apis/blob/074c220c6a19b89f5c75642c23a44e036c35a60c/src/engine/common.md)
+- [Block Import and Validation](../02-execution-layer/block-import.md)
+- [Chain Reorganizations](../03-consensus-layer/chain-reorganizations.md)
 - [Ethereum Node Architecture](https://ethereum.org/en/developers/docs/nodes-and-clients/node-architecture/)

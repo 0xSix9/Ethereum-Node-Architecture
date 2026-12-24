@@ -10,6 +10,7 @@ This repository teaches the architecture behind the software—not just how to s
 
 - How the post-Merge Execution Layer (EL) and Consensus Layer (CL) cooperate while retaining separate responsibilities and P2P networks.
 - How a signed transaction moves through RPC admission, a local transaction pool, propagation, payload construction, EVM execution, receipts, fork choice, and finality.
+- How EL block import, CL block processing, Engine API payload status, canonical-head changes, and reorganization affect application state and logs.
 - How the EVM, account model, storage tries, proofs, and execution state transition fit together.
 - How Beacon Chain state, attestations, LMD-GHOST, Casper FFG, validator duties, and block proposals operate.
 - How execution JSON-RPC, the Beacon API, and the Engine API differ in authority, purpose, and trust.
@@ -30,8 +31,8 @@ This repository teaches the architecture behind the software—not just how to s
 | Area | What it covers |
 |---|---|
 | [01 — Node Overview](01-node-overview/) | Node/client roles, the post-Merge architecture, and node operating models |
-| [02 — Execution Layer](02-execution-layer/) | Execution clients, transaction lifecycle, txpool, EVM, state, storage, and block execution |
-| [03 — Consensus Layer](03-consensus-layer/) | Beacon Chain, Proof of Stake, attestations, fork choice, finality, block proposals, PBS, and ePBS |
+| [02 — Execution Layer](02-execution-layer/) | Execution clients, transaction lifecycle, txpool, EVM, state, storage, block import, and execution validation |
+| [03 — Consensus Layer](03-consensus-layer/) | Beacon Chain, Proof of Stake, attestations, fork choice, reorganization, finality, block proposals, PBS, and ePBS |
 | [04 — Validator Client](04-validator-client/) | Validator duties, signing, lifecycle, key custody, and operations |
 | [05 — Client Communication](05-client-communication/) | Execution JSON-RPC, Beacon API, Engine API, and cross-client workflows |
 | [06 — Node Operation](06-node-operation/) | Synchronization, full/archive/light clients, security, monitoring, and recovery |
@@ -69,6 +70,7 @@ The repository uses **editable Mermaid diagrams** stored beside the relevant exp
 
 - [Node architecture](diagrams/node-architecture.md)
 - [Transaction flow](diagrams/transaction-flow.md)
+- [Block import and chain reorganization](diagrams/block-import-and-reorganization.md)
 - [Engine API workflows](diagrams/engine-api-workflows.md)
 - [Block production](diagrams/block-production-flow.md)
 - [PeerDAS data availability](diagrams/peer-das-data-availability.md)

@@ -40,7 +40,8 @@ Read:
 6. [EVM Overview](02-execution-layer/evm-overview.md)
 7. [State and Storage](02-execution-layer/state-and-storage.md)
 8. [State Transition](02-execution-layer/state-transition.md)
-9. [Block-Level Access Lists and Parallel Execution](02-execution-layer/block-access-lists-and-parallel-execution.md) — read as Amsterdam / Glamsterdam testnet design, not current Mainnet behavior.
+9. [Block Import and Validation](02-execution-layer/block-import.md) — connect parent-state resolution, execution commitments, CL block processing, Engine API status, and canonicalization.
+10. [Block-Level Access Lists and Parallel Execution](02-execution-layer/block-access-lists-and-parallel-execution.md) — read as Amsterdam / Glamsterdam testnet design, not current Mainnet behavior.
 
 **Checkpoint:** explain how a signed transaction is admitted by one node, propagated, selected for a payload, executed in order, and reflected in the state root. Explain why txpool policy is not consensus and why a parallel implementation must preserve ordered execution semantics.
 
@@ -53,10 +54,11 @@ Read:
 4. [Attestations](03-consensus-layer/attestations.md)
 5. [Fork Choice and Gasper](03-consensus-layer/fork-choice.md)
 6. [Finality](03-consensus-layer/finality.md)
-7. [Sync Committees](03-consensus-layer/sync-committees.md)
-8. [Block Proposal](03-consensus-layer/block-proposal.md)
-9. [External PBS and MEV-Boost](03-consensus-layer/proposer-builder-separation.md)
-10. [Enshrined PBS / Gloas](03-consensus-layer/enshrined-proposer-builder-separation.md) — testnet / future-fork model.
+7. [Chain Reorganizations](03-consensus-layer/chain-reorganizations.md) — trace a head change across CL fork choice, Engine API, EL canonical state, receipts, and logs.
+8. [Sync Committees](03-consensus-layer/sync-committees.md)
+9. [Block Proposal](03-consensus-layer/block-proposal.md)
+10. [External PBS and MEV-Boost](03-consensus-layer/proposer-builder-separation.md)
+11. [Enshrined PBS / Gloas](03-consensus-layer/enshrined-proposer-builder-separation.md) — testnet / future-fork model.
 
 **Checkpoint:** distinguish head selection from checkpoint finality. Explain what an ordinary attestation votes for, how PTC payload attestations differ, and how ePBS separates the bid from the later payload reveal.
 
@@ -110,11 +112,11 @@ The general stages provide shared foundations. Choose a focused route based on t
 4. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md) — learn how wallets and dApps query a node and submit signed transactions.
 5. [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md) — trace a transaction from submission through inclusion and execution.
 6. [Transaction Pool](02-execution-layer/txpool.md) — understand local admission, propagation, replacement, and why a txpool is not global.
-7. [EVM Overview](02-execution-layer/evm-overview.md) and [State Transition](02-execution-layer/state-transition.md) — connect ordered execution to state changes.
+7. [EVM Overview](02-execution-layer/evm-overview.md), [State Transition](02-execution-layer/state-transition.md), and [Block Import and Validation](02-execution-layer/block-import.md) — connect ordered execution, block commitments, and execution validity.
 8. [State and Storage](02-execution-layer/state-and-storage.md) — understand state roots, account/storage commitments, and proofs.
 9. [Engine API Workflows](05-client-communication/engine-api-workflows.md) — distinguish payload construction from payload validation.
 10. [Beacon Chain](03-consensus-layer/beacon-chain.md) and [Block Proposal](03-consensus-layer/block-proposal.md) — understand how execution payload data becomes part of a Beacon proposal under the relevant fork.
-11. [Fork Choice and Finality](03-consensus-layer/fork-choice.md) and [Finality](03-consensus-layer/finality.md) — reason about canonical head, reorganization, and finalized checkpoints.
+11. [Fork Choice and Finality](03-consensus-layer/fork-choice.md), [Finality](03-consensus-layer/finality.md), and [Chain Reorganizations](03-consensus-layer/chain-reorganizations.md) — reason about canonical head, head changes, and finalized checkpoints.
 12. [PeerDAS](07-networking/peer-das-and-data-availability.md) — understand why blob-data availability is distinct from execution success.
 13. [Protocol Status](protocol-status.md) — identify which assumptions differ between Mainnet and upcoming forks.
 
@@ -131,8 +133,8 @@ The general stages provide shared foundations. Choose a focused route based on t
 5. [Transaction Pool](02-execution-layer/txpool.md), [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md), and [Block Proposal](03-consensus-layer/block-proposal.md) — study local admission policy, propagation, replacement, ordering, and private order flow.
 6. [External PBS](03-consensus-layer/proposer-builder-separation.md) and [ePBS](03-consensus-layer/enshrined-proposer-builder-separation.md) — compare relay trust with protocol-level bid, reveal, timeliness, and payment rules.
 7. [PeerDAS and Data Availability](07-networking/peer-das-and-data-availability.md) — study sampling assumptions, peer diversity, sidecar validation, and availability failures.
-8. [Execution Clients](02-execution-layer/execution-clients.md), [State Transition](02-execution-layer/state-transition.md), [State and Storage](02-execution-layer/state-and-storage.md), and [Block Access Lists](02-execution-layer/block-access-lists-and-parallel-execution.md) — compare deterministic rules with client-specific implementation and dependency handling.
-9. [Fork Choice](03-consensus-layer/fork-choice.md), [Finality](03-consensus-layer/finality.md), and [Attestations](03-consensus-layer/attestations.md) — reason about head selection, reorganization, finality, and PTC assumptions.
+8. [Execution Clients](02-execution-layer/execution-clients.md), [State Transition](02-execution-layer/state-transition.md), [Block Import](02-execution-layer/block-import.md), [State and Storage](02-execution-layer/state-and-storage.md), and [Block Access Lists](02-execution-layer/block-access-lists-and-parallel-execution.md) — compare deterministic rules with client-specific implementation and dependency handling.
+9. [Fork Choice](03-consensus-layer/fork-choice.md), [Chain Reorganizations](03-consensus-layer/chain-reorganizations.md), [Finality](03-consensus-layer/finality.md), and [Attestations](03-consensus-layer/attestations.md) — reason about head selection, reorganization, finality, and PTC assumptions.
 10. [Execution Network](07-networking/execution-network.md) and [Consensus Network](07-networking/consensus-network.md) — study discovery, message validation, gossip, peer scoring, and resource-exhaustion surfaces.
 11. [Validator Operations](04-validator-client/validator-operations.md), [Node Synchronization](06-node-operation/node-synchronization.md), [Light Client](06-node-operation/light-client.md), and [Monitoring](06-node-operation/monitoring-and-operations.md) — study signing authority, weak subjectivity, proof authentication, and operational failure modes.
 

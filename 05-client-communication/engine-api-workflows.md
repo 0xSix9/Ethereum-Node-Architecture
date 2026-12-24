@@ -40,13 +40,21 @@ sequenceDiagram
   CL->>CL: Consensus-side block checks
   CL->>EL: engine_newPayloadVx(executionPayload)
   EL->>EL: Validate payload against parent execution state
-  EL-->>CL: VALID / INVALID / SYNCING (versioned status model)
+  EL-->>CL: VALID / INVALID / SYNCING / ACCEPTED (versioned newPayload status)
   Note over CL: Process status and update consensus head/fork-choice state as appropriate
   CL->>EL: engine_forkchoiceUpdatedVx(forkchoiceState, null)
   EL-->>CL: PayloadStatus response
 ```
 
 This is still a simplified import path. A real client must account for unknown parents, synchronization, invalid ancestry, fork-specific fields, and ordering requirements. The important semantic distinction is that `newPayload` submits a received payload for validation; it does not ask the EL to construct a new payload.
+
+**Status distinction:** **ACCEPTED** is a possible **newPayload** result when the payload has not been fully validated; it is not equivalent to **VALID**. By contrast, **forkchoiceUpdated** responses are restricted to **VALID**, **INVALID**, and **SYNCING**. The Paris V1 response model also defines **INVALID_BLOCK_HASH**; consult the exact method version for its response contract. See [Block Import and Validation](../02-execution-layer/block-import.md) and [Chain Reorganizations](../03-consensus-layer/chain-reorganizations.md).
+
+## Reorganization handoff
+
+When the CL changes its selected head, **forkchoiceUpdated** communicates the corresponding execution **headBlockHash**, **safeBlockHash**, and **finalizedBlockHash** to the EL. The EL follows this ordered CL-selected execution view; it does not independently run LMD-GHOST. A requested reorganization can exceed a client-specific depth limit and return **-38006 (Too deep reorg)**.
+
+See [Block Import and Reorganization](../diagrams/block-import-and-reorganization.md) for the combined validation and head-change view.
 
 ## Method semantics at a glance
 
