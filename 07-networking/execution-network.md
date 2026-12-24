@@ -22,6 +22,14 @@ Once connected and negotiated, peers can exchange status information, chain sync
 
 Transaction propagation is best-effort. Each peer applies its own validation and txpool policies and may decline to retain a transaction.
 
+## SNAP: state snapshot transfer
+
+The SNAP subprotocol is an optional companion to ETH, not a replacement for it. It supports bulk retrieval of account ranges, storage ranges, and contract bytecode for snapshot synchronization. Responses are authenticated against execution state commitments.
+
+The protocol is versioned. SNAP v2 adds Block Access List retrieval and BAL-based catch-up for the Amsterdam execution fork. Do not assume those messages are available on a network that has not activated that fork.
+
+See [SNAP Protocol](../02-execution-layer/snap-protocol.md) for pivot selection, range proofs, BAL application, and reorganization recovery.
+
 ## Security and resilience
 
 Execution clients must defend against malformed messages, oversized payloads, peer misbehavior, resource exhaustion, and connection abuse. Peer scoring, request limits, timeouts, and queue bounds are implementation and protocol-version concerns.
@@ -29,5 +37,6 @@ Execution clients must defend against malformed messages, oversized payloads, pe
 ## Sources
 
 - [Ethereum ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)
+- [Ethereum SNAP Protocol](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)
 - [RLPx Transport Specification](https://github.com/ethereum/devp2p/blob/master/rlpx.md)
 - [Ethereum devp2p](https://github.com/ethereum/devp2p)
