@@ -1,13 +1,14 @@
 # Archive Node
 
-Archive Node برای دسترسی به داده‌ها و stateهای تاریخی گسترده‌تر طراحی شده است.
+An Archive Node is designed to provide broader access to historical blockchain data and state.
 
-برخی برنامه‌ها نیاز دارند state حساب‌ها و قراردادها را در بلاک‌های قدیمی بررسی کنند. نودی که فقط state جاری را نگه می‌دارد ممکن است نتواند همه این درخواست‌ها را پاسخ دهد.
+Some applications need to inspect account and contract state at older block heights. A node that retains only the current state may not be able to answer all of these historical queries.
 
-## ملاحظات
-- نیاز ذخیره‌سازی بیشتر از پیکربندی معمول Full Node.
-- زمان sync و نگهداری بیشتر.
-- تعریف دقیق archive mode میان کلاینت‌ها متفاوت است.
-- قابلیت‌های تاریخی API را در مستندات کلاینت بررسی کنید.
+## Considerations
 
-Archive بودن به معنی Validator بودن نیست.
+- Requires more storage than a typical Full Node configuration.
+- Takes more time to synchronize and maintain.
+- The exact definition of archive mode differs between clients.
+- Historical API capabilities should be checked in the client documentation.
+
+Running an Archive Node does not make an operator a validator.
