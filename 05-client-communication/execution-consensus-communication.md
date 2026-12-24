@@ -1,10 +1,10 @@
 # Execution–Consensus Communication
 
-EL و CL مسئولیت‌های جدا دارند اما برای ساخت و اعتبارسنجی بلاک باید داده مبادله کنند. Engine API این هماهنگی را فراهم می‌کند.
+The Execution Layer and Consensus Layer have separate responsibilities, but they must exchange data to build and validate blocks. The Engine API provides this coordination.
 
-- CL وضعیت fork choice و درخواست ساخت payload را مدیریت می‌کند.
-- EL payload را می‌سازد یا از نظر قواعد Execution اعتبارسنجی می‌کند.
-- نتیجه بررسی payload به CL بازگردانده می‌شود.
+- The CL manages fork-choice information and requests payload construction.
+- The EL builds the payload or validates it against the Execution rules.
+- The result of payload validation is returned to the CL.
 
 ```mermaid
 sequenceDiagram
@@ -18,6 +18,8 @@ sequenceDiagram
   EL-->>CL: Execution Payload
 ```
 
-این نمودار آموزشی است؛ پارامترها و ترتیب فراخوانی‌ها به نسخه Engine API و شرایط شبکه وابسته‌اند.
+This is an educational diagram. Parameters and call sequences depend on the Engine API version and network conditions.
 
-مرجع: [Execution APIs](https://github.com/ethereum/execution-apis)
+## Reference
+
+- [Execution APIs](https://github.com/ethereum/execution-apis)
