@@ -1,25 +1,26 @@
 # Execution JSON-RPC
 
-Execution JSON-RPC رابطی است که برنامه‌ها از طریق آن با Execution Client تعامل می‌کنند.
+Execution JSON-RPC is the interface applications use to interact with an Execution Client.
 
-## کاربردهای رایج
+## Common Use Cases
 
-- خواندن موجودی و اطلاعات بلاک.
-- خواندن storage و اجرای call بدون ارسال تراکنش.
-- ارسال تراکنش امضاشده.
-- دریافت receipt و logها.
-- برآورد gas و بررسی وضعیت شبکه.
+- Read account balances and block information.
+- Read contract storage and execute calls without submitting transactions.
+- Submit signed transactions.
+- Retrieve transaction receipts and logs.
+- Estimate gas and inspect network status.
 
-## نمونه متدها
+## Example Methods
 
-| Method | کاربرد |
+| Method | Purpose |
 |---|---|
-| `eth_chainId` | شناسه زنجیره |
-| `eth_blockNumber` | شماره بلاک جاری |
-| `eth_getBalance` | موجودی حساب |
-| `eth_call` | اجرای call بدون ثبت تراکنش |
-| `eth_sendRawTransaction` | ارسال تراکنش امضاشده |
-| `eth_getTransactionReceipt` | دریافت receipt |
+| `eth_chainId` | Returns the chain ID |
+| `eth_blockNumber` | Returns the current block number |
+| `eth_getBalance` | Returns an account balance |
+| `eth_call` | Executes a call without submitting a transaction |
+| `eth_sendRawTransaction` | Submits a signed transaction |
+| `eth_getTransactionReceipt` | Retrieves a transaction receipt |
 
-## مرجع
+## Reference
+
 - [Execution APIs](https://github.com/ethereum/execution-apis)
