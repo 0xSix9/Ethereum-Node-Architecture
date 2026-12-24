@@ -13,6 +13,16 @@ A validator passes through several protocol-defined states. A deposit does not m
 5. **Exit:** the validator initiates or is forced through an exit path, subject to queue and protocol conditions.
 6. **Withdrawal eligibility and processing:** funds become withdrawable according to the applicable withdrawal rules and credentials.
 
+## Voluntary exit versus slashing
+
+A voluntary exit is an intentional request to stop active validator participation. Slashing is a protocol penalty for specific slashable offenses and can force an exit while reducing the validator's balance.
+
+Do not treat every missed attestation, missed proposal, or ordinary downtime event as slashing. Slashing conditions are precisely defined in the consensus specification; inactivity penalties and slashing are different mechanisms.
+
+## Queues and churn
+
+Activation and exit are rate-limited to control changes in the validator set. Queue duration depends on network conditions and protocol-defined churn calculations. Avoid quoting a fixed wait time or validator-per-epoch number without naming the fork, current state, and source.
+
 ## Slashing and forced exits
 
 Certain protocol-defined offenses can result in slashing and forced exit. The exact slashable conditions are specified in the consensus transition rules. Operators must prevent concurrent validator instances from signing conflicting data.
