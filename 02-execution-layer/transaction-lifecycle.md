@@ -1,16 +1,16 @@
 # Transaction Lifecycle
 
-این سند مسیر ساده‌شده یک تراکنش در Execution Layer را شرح می‌دهد.
+This document describes a simplified transaction lifecycle in the Execution Layer.
 
-## مراحل
+## Lifecycle Steps
 
-1. کیف‌پول تراکنش را می‌سازد و با کلید حساب امضا می‌کند.
-2. تراکنش به Execution Client از طریق JSON-RPC ارسال می‌شود.
-3. کلاینت امضا، nonce، محدودیت‌های gas و شرایط پایه را بررسی می‌کند.
-4. تراکنش معتبر می‌تواند وارد txpool شود و از طریق شبکه P2P منتشر شود.
-5. هنگام ساخت Execution Payload، تراکنش انتخاب و اجرا می‌شود.
-6. اجرای تراکنش می‌تواند state، balance، storage، logs و receipt را تغییر دهد.
-7. بلاک حاوی payload در جریان اجماع قرار می‌گیرد و وضعیت canonical آن با Consensus Layer هماهنگ می‌شود.
+1. A wallet creates a transaction and signs it with the account's private key.
+2. The signed transaction is submitted to an Execution Client through JSON-RPC.
+3. The client checks the signature, nonce, gas constraints, and other basic validity conditions.
+4. A valid transaction may enter the transaction pool (txpool) and be propagated through the P2P network.
+5. During Execution Payload construction, the transaction may be selected and executed.
+6. Execution may change state, balances, contract storage, logs, and the transaction receipt.
+7. The block containing the payload enters the consensus process, and its canonical status is coordinated with the Consensus Layer.
 
 ```mermaid
 sequenceDiagram
@@ -27,6 +27,6 @@ sequenceDiagram
   C->>C: Consensus processing
 ```
 
-## نکته
+## Note
 
-این جریان عمداً ساده شده است؛ مسیر دقیق ساخت payload به نسخه پروتکل، تنظیمات کلاینت و سازوکارهای builder بستگی دارد.
+This flow is intentionally simplified. The exact payload-building process depends on the protocol version, client configuration, and builder-related mechanisms.
