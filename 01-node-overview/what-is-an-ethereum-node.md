@@ -1,21 +1,44 @@
 # What Is an Ethereum Node?
 
-## Definition
+## Node, client, and validator are different terms
 
-An Ethereum node is software that connects to the Ethereum network, receives and validates blockchain data, and follows the chain according to the protocol rules. Nodes allow users and applications to inspect network state without placing complete trust in a centralized service.
+An **Ethereum node** is a running deployment of Ethereum client software that participates in the network. A **client** is an implementation of Ethereum's protocol rules. A **validator** is a participant in Proof of Stake that signs protocol messages and has stake represented in the consensus state.
 
-## Core Responsibilities
+These terms are related, but they are not interchangeable:
+- a client is software;
+- a node is a running instance or deployment of that software;
+- a validator is a protocol role that requires validator keys and duties.
 
-- Receive and propagate network data, including blocks and transactions.
-- Validate data according to the protocol rules.
-- Store or reconstruct blockchain state according to the node's synchronization mode and configuration.
-- Expose APIs to wallets, dApps, infrastructure tools, and node operators.
-- In the post-Merge architecture, participate in both transaction execution and consensus through the relevant clients.
+## The post-Merge two-client model
 
-## A Node Is Not the Same as a Validator
+A standard post-Merge node combines two client types:
 
-A validator relies on node infrastructure to perform its duties, but not every node is a validator. Running a Full Node does not, by itself, require staking ETH or participating in block proposals and attestations.
+### Execution Client (EL)
 
-## Where to Go Next
+The EL handles execution-layer data and rules. It receives signed transactions, maintains a local transaction pool, executes the EVM, maintains execution state, and validates or builds execution payloads.
 
-Start with the [Node Architecture](node-architecture.md) overview, then compare the different [Node Types](node-types.md).
+### Consensus Client (CL)
+
+The CL follows the Beacon Chain and implements Proof of Stake consensus. It processes Beacon blocks and validator messages, runs fork choice, tracks justified and finalized checkpoints, and coordinates with the EL.
+
+### Validator Client (optional)
+
+Validator software manages validator signing keys and duties. It is required for an operator who wants to run validators, but not for a node that only follows the chain or serves RPC data.
+
+## Why two clients?
+
+The separation allows execution and consensus responsibilities to evolve independently while still coordinating through a specified interface. The EL determines whether an execution payload is valid. The CL determines the consensus head and finality. A complete post-Merge node needs both types of client to follow Ethereum as intended.
+
+## Interfaces
+
+- **Execution JSON-RPC:** application-facing execution API.
+- **Beacon API:** HTTP interface for consensus data and validator-related operations.
+- **Engine API:** authenticated local interface between the EL and CL.
+
+The Engine API must not be confused with the two clients' P2P networks.
+
+## Further reading
+
+- [Node Architecture](node-architecture.md)
+- [Node Types](node-types.md)
+- [Ethereum official documentation: Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)

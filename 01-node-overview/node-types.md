@@ -1,30 +1,46 @@
-# Ethereum Node Types
+# Ethereum Node Types and Operating Roles
 
-The term "node type" can refer to two different concepts: how much blockchain data a node stores and what operational role its operator performs.
+The phrase *node type* is often used for two separate dimensions: **data availability/retention** and **operational role**. Keeping them separate avoids a common category error.
 
-## Categories Based on Data and Synchronization
+## 1. Data and verification models
 
-### Full Node
+### Full node
 
-A Full Node stores the data needed to validate the chain and follow the current state. The amount of historical data retained, and the use of pruning, depend on the client and its configuration.
+A full node independently verifies the chain from a trusted starting point and maintains the data needed to follow the current chain and answer supported queries. A node may use a snapshot- or checkpoint-assisted synchronization strategy and still perform substantial validation; the exact guarantees depend on the sync method and client.
 
-### Archive Node
+"Full node" does not mean that every historical state version is retained forever. Clients may prune data that is no longer needed for normal operation.
 
-An Archive Node retains extensive historical state in addition to the current state, enabling deeper queries against past blockchain states. Its storage requirements are substantially higher.
+### Archive node
 
-### Light Client
+An archive node retains historical state data so that applications can query state at old block heights. Archive capabilities and storage layouts vary by client and configuration. Do not assume that every archive mode stores identical indexes or supports every historical query in the same way.
 
-A Light Client reduces resource requirements by relying on summarized data and cryptographic proofs instead of storing and executing all network data. Its guarantees and capabilities depend on the implementation.
+An archive node is not simply a full node with a larger database: the relevant distinction is availability of historical state, not merely the size of the directory.
 
-## Categories Based on Operational Role
+### Light client
 
-- **Non-validator node:** Follows the chain and may provide APIs or network services, but does not perform validator duties.
-- **Validator setup:** Runs an Execution Client, a Consensus Client, and a Validator Client with validator keys, allowing it to perform consensus duties when active.
+A light client reduces resource requirements by verifying selected summaries and proofs rather than downloading, storing, and executing all network data. Ethereum's consensus light-client design uses sync-committee signatures and authenticated updates. Execution-layer light-client designs and implementations have a separate and evolving scope.
 
-## These Categories Are Not Equivalent
+See [Light Clients](../06-node-operation/light-client.md).
 
-Full / Archive / Light describes data retention and synchronization. Validator describes an operational role. For example, an operator can run a Full Node and operate validators using the same underlying node infrastructure.
+## 2. Operational role
+
+- **Non-validator node:** follows and verifies the chain, participates in P2P networking, and may serve RPC requests.
+- **Validator deployment:** combines an EL, CL, and validator software holding or accessing validator signing keys.
+- **RPC provider:** an operational service role. It may run full or archive infrastructure and may expose a remote API. An RPC endpoint is not itself a node type or a proof of trustlessness.
+
+## These dimensions are independent
+
+A validator deployment normally relies on full execution and consensus infrastructure, but "validator" is not a storage class. An archive node can be non-validating. A light client can access Ethereum without running a full node. A remote RPC provider may serve data from infrastructure that the application cannot inspect.
+
+## Questions to ask when evaluating a node
+
+1. Which data does it download and independently verify?
+2. Which historical data and state versions does it retain?
+3. Which trust anchors or weak-subjectivity checkpoints does its sync process use?
+4. Does it run an EL, a CL, both, or a light-client combination?
+5. Which APIs are exposed, and who can access them?
 
 ## References
 
 - [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
+- [Ethereum Light Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/light-clients/)

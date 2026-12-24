@@ -1,30 +1,42 @@
 # Execution Layer Overview
 
-The Execution Layer (EL) is responsible for executing transactions and computing changes to account and smart contract state.
+## Responsibility
 
-## Responsibilities
+The Execution Layer (EL) defines how transactions are validated and executed, how the resulting account state is represented, and how execution data is made available to applications and the consensus layer.
 
-- Receive and propagate transactions through the peer-to-peer network.
-- Validate transactions according to Execution rules.
-- Execute smart contract bytecode in the EVM.
-- Calculate gas usage and state changes.
-- Build and validate Execution Payloads.
-- Expose the Execution JSON-RPC API to applications.
+An Execution Client is one implementation of those rules. It does not independently decide Ethereum's Proof of Stake canonical head. After The Merge, it works with a Consensus Client.
 
-## Conceptual Inputs and Outputs
+## Core responsibilities
 
-The main inputs for executing a block are the parent state and the block's transaction list. Executing the transactions in order produces a new state and transaction receipts. The result is checked against protocol rules and the block's commitments.
+1. **Transaction handling:** accept signed transactions through configured interfaces, apply local admission policy, and maintain a transaction pool.
+2. **P2P exchange:** propagate execution transactions and exchange execution-chain data with execution peers.
+3. **EVM execution:** execute transactions in order using the fork-specific EVM rules and gas schedule.
+4. **State transition:** derive the post-state and execution commitments for a candidate or received payload.
+5. **Payload construction:** build an execution payload when requested by the CL, using payload attributes and a client-specific selection strategy.
+6. **Payload validation:** validate a payload received from the CL against parent state and execution rules.
+7. **Application API:** expose Execution JSON-RPC methods for chain queries, simulation, and transaction submission.
 
-```mermaid
-flowchart LR
-  T[Transactions] --> V[Transaction Validation]
-  P[Parent State] --> E[EVM Execution]
-  V --> E
-  E --> S[New Execution State]
-  E --> R[Receipts / Logs]
-  S --> H[State Root]
-```
+## Inputs and outputs
 
-## What the EL Does Not Do on Its Own
+The EL consumes signed transactions, parent execution state, fork-dependent block context, and payload attributes where a new payload is requested. It produces or validates an execution payload and computes commitments such as the state root and receipts root.
 
-In post-Merge Ethereum, an Execution Client does not independently determine the canonical chain using Proof of Stake consensus. That responsibility belongs to the Consensus Layer. The two clients coordinate through the Engine API.
+The Consensus Client supplies the consensus-selected execution ancestry and block-construction context through the Engine API. The EL reports execution status; the CL remains responsible for consensus fork choice and finality.
+
+## EL is not the whole node
+
+An execution client alone does not implement post-Merge Proof of Stake consensus. A normal post-Merge node pairs an EL with a CL. The two clients also use separate P2P networks.
+
+## Topics in this section
+
+- [Execution Clients](execution-clients.md)
+- [Transaction Lifecycle](transaction-lifecycle.md)
+- [Transaction Pool](txpool.md)
+- [EVM Overview](evm-overview.md)
+- [State and Storage](state-and-storage.md)
+- [State Transition](state-transition.md)
+
+## Primary sources
+
+- [Execution Specifications](https://github.com/ethereum/execution-specs)
+- [Execution APIs](https://github.com/ethereum/execution-apis)
+- [Ethereum Node Architecture](https://ethereum.org/en/developers/docs/nodes-and-clients/node-architecture/)

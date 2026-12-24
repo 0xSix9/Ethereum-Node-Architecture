@@ -1,18 +1,31 @@
 # Validator Client Overview
 
-A Validator Client is software that manages validator duties and is typically connected to a Consensus Client.
+## What a Validator Client does
 
-## Responsibilities
+A Validator Client (VC) manages validator signing duties. It works with a Consensus Client (often called a beacon node) to obtain duties and signing data, then produces signatures using local keys or a configured remote signer.
 
-- Access validator keys through the configured key-management method.
-- Receive block proposal and attestation duties.
-- Sign consensus messages.
-- Return signed messages to the Consensus Client for publication.
+A VC is not the Consensus Layer itself. The Consensus Client maintains the Beacon Chain state, processes consensus messages, and runs fork choice; the VC performs validator-specific signing and key-management operations.
 
-## Interaction with Other Components
+## Main responsibilities
 
-The Validator Client relies on the Consensus Client to perform validator duties. The Consensus Client, in turn, communicates with the Execution Client to validate and prepare execution payloads.
+- load or access validator signing keys;
+- obtain proposal, attestation, and other assigned duties;
+- verify signing requests and relevant context;
+- request signatures from a local key store or remote signer;
+- return signed objects to the Consensus Client for publication;
+- track validator status and expose operational information.
 
-## Operational Security
+Exact boundaries between VC and beacon-node processes vary by client implementation. Follow the chosen client's security model and API documentation.
 
-Validator keys are sensitive. Key storage, file permissions, remote signers, backups, and environment separation should be configured according to the official documentation for the selected client.
+## Key separation
+
+Validator signing keys are high-value secrets. They should not be copied casually between machines or exposed through general-purpose APIs. A remote signer can separate key custody from the beacon node, but introduces its own authentication, availability, and trust boundaries.
+
+## Non-validator nodes
+
+A node that only follows the chain and serves data does not need a Validator Client or active validator keys.
+
+## Sources
+
+- [Consensus Specifications](https://github.com/ethereum/consensus-specs)
+- [Ethereum Proof of Stake](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/)

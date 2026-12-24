@@ -1,21 +1,50 @@
 # Execution Clients
 
-An Execution Client is software that implements Ethereum's Execution rules. Different clients are expected to behave consistently with the protocol specifications when given the same valid inputs.
+An Execution Client implements Ethereum's execution-layer rules. Multiple independent implementations are important because they provide client diversity and reduce dependence on a single codebase.
 
-## Common Implementations
+## Common execution clients
 
-| Client | Repository |
-|---|---|
-| Geth | https://github.com/ethereum/go-ethereum |
-| Nethermind | https://github.com/NethermindEth/nethermind |
-| Besu | https://github.com/hyperledger/besu |
-| Erigon | https://github.com/erigontech/erigon |
-| Reth | https://github.com/paradigmxyz/reth |
+| Client | Implementation language / ecosystem | Repository |
+|---|---|---|
+| Geth | Go | [ethereum/go-ethereum](https://github.com/ethereum/go-ethereum) |
+| Reth | Rust | [paradigmxyz/reth](https://github.com/paradigmxyz/reth) |
+| Nethermind | .NET / C# | [NethermindEth/nethermind](https://github.com/NethermindEth/nethermind) |
+| Besu | Java | [hyperledger/besu](https://github.com/hyperledger/besu) |
+| Erigon | Go | [erigontech/erigon](https://github.com/erigontech/erigon) |
 
-## Why Are There Multiple Implementations?
+This list is an ecosystem overview, not a ranking. Feature support, sync modes, database formats, RPC behavior, pruning options, and hardware recommendations change across releases.
 
-Client diversity reduces the network's dependence on a single codebase. Differences in programming language, storage architecture, performance, and operational tooling may make one client more suitable than another for a particular operator.
+## What an execution client must agree on
 
-## Operational Considerations
+Different implementations may use different internal architectures, storage engines, caches, concurrency models, and optimization strategies. They must nevertheless produce compatible protocol-visible results for the same valid inputs under the same fork rules.
 
-Before choosing a client, consult its official documentation for hardware requirements, pruning behavior, synchronization options, supported releases, and API configuration. Multiple implementations do not imply that every option is interchangeable or has identical performance.
+Important areas of agreement include:
+- transaction and block validity;
+- EVM opcode semantics and gas accounting;
+- state transition and resulting roots;
+- execution payload validation;
+- JSON-RPC and Engine API behavior required by the relevant specifications.
+
+## Protocol rules versus client behavior
+
+The execution specifications define the protocol-level transition rules. A client's txpool pricing, replacement thresholds, database schema, caching, synchronization strategy, command-line flags, and metrics are implementation or operational details unless a specification explicitly standardizes them.
+
+When studying source code, pin a release tag or commit. Do not cite a moving branch if the claim depends on an exact internal implementation.
+
+## Suggested implementation study
+
+Start with one client, then compare another implementation:
+1. Locate transaction admission and txpool lifecycle.
+2. Trace payload validation from the Engine API handler into execution.
+3. Locate EVM execution and state transition.
+4. Find how the client persists state and handles pruning.
+5. Compare the observed behavior with the relevant fork-specific execution spec.
+
+## References
+
+- [Execution Specifications](https://github.com/ethereum/execution-specs)
+- [Geth](https://github.com/ethereum/go-ethereum)
+- [Reth](https://github.com/paradigmxyz/reth)
+- [Nethermind](https://github.com/NethermindEth/nethermind)
+- [Besu](https://github.com/hyperledger/besu)
+- [Erigon](https://github.com/erigontech/erigon)
