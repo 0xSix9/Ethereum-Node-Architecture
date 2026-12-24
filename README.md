@@ -1,8 +1,6 @@
 # Ethereum Node Architecture
 
-A technical guide to Ethereum node architecture, execution and consensus clients, validator software, and their interactions.
-
-> هدف این مخزن، مستندسازی فنی معماری نود اتریوم است؛ تمرکز آن بر اجزای نود، مسئولیت کلاینت‌ها، ارتباط میان لایه‌ها و عملیات پایه نود است.
+A technical learning resource covering Ethereum node architecture, execution and consensus clients, validator software, client communication, and node operations.
 
 ## Scope
 
@@ -10,12 +8,12 @@ A technical guide to Ethereum node architecture, execution and consensus clients
 - Consensus Layer (CL) and Consensus Clients
 - Validator Client and validator operations
 - Engine API, Execution JSON-RPC, and Beacon API
-- Node synchronization and node data types
-- Architecture and lifecycle diagrams
+- Node synchronization and node data models
+- Architecture, transaction-flow, and block-production diagrams
 
-این مخزن عمداً وارد آموزش DeFi، توسعه قرارداد هوشمند یا ممیزی امنیت قراردادها نمی‌شود؛ آن موضوعات خارج از محدوده این پروژه‌اند.
+This repository focuses on Ethereum node infrastructure. DeFi, smart contract development, and smart contract auditing are intentionally outside its scope.
 
-## Architecture at a glance
+## Architecture at a Glance
 
 ```mermaid
 flowchart TB
@@ -30,24 +28,24 @@ flowchart TB
   RPC --> EL
 ```
 
-Execution و Consensus دو لایه اصلی معماری پس از The Merge هستند. Validator Client مؤلفه‌ای مکمل است و برای نودهای غیر-Validator الزامی نیست.
+After The Merge, the Execution Layer and Consensus Layer are the two core parts of an Ethereum node. A Validator Client is an additional component required only when operating validators.
 
-## Repository structure
+## Repository Structure
 
 | Directory | Topics |
 |---|---|
-| `01-node-overview` | تعریف نود، معماری کلی و انواع نود |
-| `02-execution-layer` | EL، کلاینت‌ها، چرخه تراکنش، EVM و state |
-| `03-consensus-layer` | CL، Beacon Chain، PoS، proposal، attestation و finality |
-| `04-validator-client` | نقش و چرخه عمر Validator و عملیات |
-| `05-client-communication` | Engine API، JSON-RPC و Beacon API |
-| `06-node-operation` | sync، Full Node، Archive Node و Light Client |
-| `diagrams` | دیاگرام‌های معماری و جریان داده |
-| `references` | منابع رسمی و کدبیس کلاینت‌ها |
+| `01-node-overview` | Node fundamentals, overall architecture, and node types |
+| `02-execution-layer` | Execution clients, transaction lifecycle, EVM, state, and storage |
+| `03-consensus-layer` | Beacon Chain, Proof of Stake, block proposals, attestations, and finality |
+| `04-validator-client` | Validator responsibilities, lifecycle, and operations |
+| `05-client-communication` | Engine API, Execution JSON-RPC, and Beacon API |
+| `06-node-operation` | Synchronization, Full Nodes, Archive Nodes, and Light Clients |
+| `diagrams` | Architecture and data-flow diagrams |
+| `references` | Official specifications, documentation, and client repositories |
 
-## Suggested learning path
+## Suggested Learning Path
 
-1. [What is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md)
+1. [What Is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md)
 2. [Node Architecture](01-node-overview/node-architecture.md)
 3. [Execution Layer](02-execution-layer/execution-layer-overview.md)
 4. [Consensus Layer](03-consensus-layer/consensus-layer-overview.md)
@@ -55,20 +53,20 @@ Execution و Consensus دو لایه اصلی معماری پس از The Merge �
 6. [Engine API](05-client-communication/engine-api.md)
 7. [Node Synchronization](06-node-operation/node-synchronization.md)
 
-## Important terminology
+## Key Terminology
 
-- **Execution Layer:** اجرای تراکنش‌ها و محاسبه Execution State.
-- **Consensus Layer:** دنبال‌کردن Beacon Chain و اجرای قواعد اجماع.
-- **Validator Client:** مدیریت وظایف و کلیدهای Validator.
-- **Engine API:** رابط داخلی EL و CL.
-- **Execution JSON-RPC:** API مربوط به Execution Client.
-- **Beacon API:** API مربوط به Consensus Client.
+- **Execution Layer:** Executes transactions and computes changes to the Execution State.
+- **Consensus Layer:** Follows the Beacon Chain and applies Ethereum's consensus rules.
+- **Validator Client:** Manages validator keys and validator duties.
+- **Engine API:** The internal interface between the Execution and Consensus Clients.
+- **Execution JSON-RPC:** The API exposed by an Execution Client to applications.
+- **Beacon API:** The HTTP API exposed by a Consensus Client.
 
-## Accuracy and versioning
+## Accuracy and Versioning
 
-محتوا برای آموزش معماری در سطح مفهومی نوشته شده است. رفتار دقیق APIها، فرایند sync، جزئیات ساخت بلاک و قابلیت‌های هر کلاینت ممکن است با نسخه نرم‌افزار و fork فعال شبکه تغییر کند. برای جزئیات اجرایی، specification رسمی و مستندات نسخه مورد استفاده را بررسی کنید.
+The material is intended to explain the architecture at a conceptual level. Exact API behavior, synchronization procedures, block-production details, and client capabilities may change with software releases and active network forks. For implementation-level details, always consult the relevant official specification and the documentation for the client version you are running.
 
-## Official references
+## Official References
 
 - [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
 - [Execution Specs](https://github.com/ethereum/execution-specs)
@@ -78,4 +76,4 @@ Execution و Consensus دو لایه اصلی معماری پس از The Merge �
 
 ## Contributing
 
-برای اصلاحات، پیشنهاد موضوع یا گزارش خطا از GitHub Issues استفاده کنید. لطفاً برای ادعاهای فنی، لینک specification یا مستندات رسمی مرتبط را اضافه کنید.
+Use GitHub Issues to suggest topics, report errors, or propose improvements. Please include links to the relevant specification or official documentation when making protocol-level claims.
