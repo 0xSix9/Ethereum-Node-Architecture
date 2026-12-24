@@ -119,14 +119,14 @@ flowchart TD
   VALID -->|Invalid for inclusion| REJECT["Reject the block"]
   VALID -->|Valid| TX["Apply transaction-level effects and execute EVM"]
   TX --> OUTCOME["Settle resources and create receipt"]
-  OUTCOME --> NEXT{"More transactions?"}
-  NEXT -->|Yes| LOOP
+  OUTCOME --> MERGE["Merge surviving transaction changes into block working state"]
+  MERGE --> NEXT{"More transactions?"}
+  NEXT -->|Yes: use updated working state| LOOP
   NEXT -->|No| POST["Fork-defined post-transaction operations"]
   POST --> ROOTS["Compute state, transaction, receipt and other commitments"]
   ROOTS --> MATCH{"Match block commitments and validity rules?"}
   MATCH -->|No| REJECT
   MATCH -->|Yes| ACCEPT["Return valid execution result"]
-  PARENT --> LOOP
 ~~~
 
 The diagram is deliberately simplified. The actual pre-transaction and post-transaction operations, block fields, and validation sequence depend on the active fork. For example, withdrawals, system operations, requests, blob-related fields, or additional commitment structures may be introduced or changed by upgrades.

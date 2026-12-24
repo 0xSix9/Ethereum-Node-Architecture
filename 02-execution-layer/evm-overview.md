@@ -80,6 +80,44 @@ A simplified interpreter loop is:
 
 This is a conceptual interpreter loop. A client may optimize or compile execution internally, but the protocol-visible behavior must remain equivalent.
 
+## 2.1 A frame at a glance
+
+The following diagram separates the frame's temporary machine state from the transaction state it reads and updates. It is a conceptual view, not a statement about one client's in-memory object layout.
+
+~~~mermaid
+flowchart TB
+  subgraph FRAME["One EVM execution frame"]
+    CONTEXT["Call context and block environment"]
+    CODE["Selected code and program counter"]
+    DECODE["Decode current opcode"]
+    STACK["256-bit operand stack"]
+    GAS["Gas meter and dynamic-cost checks"]
+    OP{"Opcode operation"}
+    MEMORY["Frame-local memory"]
+    INPUT["Read-only calldata"]
+    NESTED["Nested call or contract creation"]
+    OUTCOME["Return, REVERT, or exceptional halt"]
+
+    CONTEXT --> DECODE
+    CODE --> DECODE
+    DECODE --> STACK
+    DECODE --> GAS
+    STACK --> OP
+    GAS --> OP
+    OP --> MEMORY
+    OP --> INPUT
+    OP --> NESTED
+    NESTED --> OUTCOME
+    MEMORY --> OUTCOME
+    INPUT --> OUTCOME
+  end
+
+  OP -->|"SLOAD / SSTORE"| TXSTATE["Transaction-scoped state view"]
+  OP -->|"TLOAD / TSTORE"| TRANSIENT["Transaction-scoped transient state"]
+  TXSTATE -->|"Surviving changes"| BLOCK["Block transition and state commitment"]
+  TRANSIENT -->|"Discarded at transaction end"| END["Transaction boundary"]
+~~~
+
 ## 3. Do not confuse memory, calldata, storage, and code
 
 These data areas solve different problems and have different persistence rules.
