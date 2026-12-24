@@ -98,8 +98,9 @@ The general stages above provide shared foundations. Choose a focused route base
 
 **Goal:** understand the node infrastructure that applications depend on, especially transaction submission, execution, state, and confirmation assumptions.
 
-1. [What Is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md) — distinguish a node, a client, and a validator.
-2. [Node Architecture](01-node-overview/node-architecture.md) — understand EL, CL, APIs, and P2P boundaries.
+1. [Architecture Overview Map](diagrams/node-architecture.md) — inspect the numbered regions and identify the major boundaries.
+2. [What Is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md) — distinguish a node, a client, and a validator.
+3. [Node Architecture](01-node-overview/node-architecture.md) — understand EL, CL, APIs, and P2P boundaries.
 3. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md) — learn how wallets and dApps query a node and submit signed transactions.
 4. [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md) — trace a transaction from submission through inclusion and execution.
 5. [Transaction Pool](02-execution-layer/txpool.md) — understand local admission, propagation, replacement, and why a txpool is not global.
@@ -116,16 +117,17 @@ The general stages above provide shared foundations. Choose a focused route base
 
 **Goal:** understand node, API, protocol, and infrastructure trust assumptions that can affect the data and execution environment observed by smart contracts and DeFi applications.
 
-1. [Node Architecture](01-node-overview/node-architecture.md) and the [Architecture Overview Map](diagrams/node-architecture.md) — identify all processes, APIs, peer networks, and trust boundaries.
+1. [Architecture Overview Map](diagrams/node-architecture.md) and [Node Architecture](01-node-overview/node-architecture.md) — identify all processes, APIs, peer networks, and trust boundaries.
 2. [Node Security](06-node-operation/node-security.md) — map RPC exposure, Engine API authentication, validator-key custody, host security, and operational controls.
 3. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md) and [Beacon API](05-client-communication/beacon-api.md) — distinguish provider responses from independently verified data and identify privileged endpoints.
 4. [Engine API](05-client-communication/engine-api.md) and [Execution–Consensus Communication](05-client-communication/execution-consensus-communication.md) — understand the local EL–CL trust boundary and execution-status handling.
-5. [Transaction Pool](02-execution-layer/txpool.md) and [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md) — study local admission policy, propagation, replacement, transaction ordering, and private order flow.
-6. [Execution Clients](02-execution-layer/execution-clients.md), [State Transition](02-execution-layer/state-transition.md), and [State and Storage](02-execution-layer/state-and-storage.md) — compare deterministic protocol rules with client-specific implementations and storage assumptions.
-7. [Fork Choice and Gasper](03-consensus-layer/fork-choice.md), [Finality](03-consensus-layer/finality.md), and [Attestations](03-consensus-layer/attestations.md) — reason about head selection, reorganization, finality, and validator-message assumptions.
-8. [Execution Network](07-networking/execution-network.md) and [Consensus Network](07-networking/consensus-network.md) — study peer discovery, message validation, gossip, peer scoring, and resource-exhaustion surfaces.
-9. [Validator Overview](04-validator-client/validator-overview.md), [Validator Lifecycle](04-validator-client/validator-lifecycle.md), and [Validator Operations](04-validator-client/validator-operations.md) — understand signing authority, slashing risks, and key-management boundaries.
-10. [Node Synchronization](06-node-operation/node-synchronization.md), [Light Client](06-node-operation/light-client.md), and [Monitoring and Operations](06-node-operation/monitoring-and-operations.md) — study synchronization assumptions, proof verification, observability, and operational failure modes.
+5. [Transaction Pool](02-execution-layer/txpool.md), [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md), and [Block Proposal](03-consensus-layer/block-proposal.md) — study local admission policy, propagation, replacement, transaction ordering, and private order flow.
+6. [Proposer-Builder Separation](03-consensus-layer/proposer-builder-separation.md) — study external builder and relay dependencies, payload delivery, censorship, and availability assumptions.
+7. [Execution Clients](02-execution-layer/execution-clients.md), [State Transition](02-execution-layer/state-transition.md), and [State and Storage](02-execution-layer/state-and-storage.md) — compare deterministic protocol rules with client-specific implementations and storage assumptions.
+8. [Fork Choice and Gasper](03-consensus-layer/fork-choice.md), [Finality](03-consensus-layer/finality.md), and [Attestations](03-consensus-layer/attestations.md) — reason about head selection, reorganization, finality, and validator-message assumptions.
+9. [Execution Network](07-networking/execution-network.md) and [Consensus Network](07-networking/consensus-network.md) — study peer discovery, message validation, gossip, peer scoring, and resource-exhaustion surfaces.
+10. [Validator Overview](04-validator-client/validator-overview.md), [Validator Lifecycle](04-validator-client/validator-lifecycle.md), and [Validator Operations](04-validator-client/validator-operations.md) — understand signing authority, slashing risks, and key-management boundaries.
+11. [Node Synchronization](06-node-operation/node-synchronization.md), [Light Client](06-node-operation/light-client.md), and [Monitoring and Operations](06-node-operation/monitoring-and-operations.md) — study synchronization assumptions, proof verification, observability, and operational failure modes.
 
 **Checkpoint project:** choose one trust boundary (RPC, Engine API, P2P, or validator signing). Document the asset, caller, assumptions, validation point, failure mode, and potential application-level consequence, with primary-source and client-version references.
 

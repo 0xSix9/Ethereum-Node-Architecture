@@ -23,7 +23,7 @@ flowchart TB
       EL_CLIENT["Execution Client process"]
       TXPOOL["Local transaction pool<br/>Admission and pending transactions"]
       BUILDER["Payload construction<br/>Local selection / builder strategy"]
-      EVM["EVM execution<br/>Ordered transaction execution"]
+      EVM["EVM execution<br/>Ordered transactions and state transition"]
       ESTATE[("Execution state<br/>State root and client-managed storage")]
       EL_P2P["Execution P2P stack<br/>Transactions and execution-chain data"]
 
@@ -33,19 +33,22 @@ flowchart TB
       BUILDER --> EVM
       EVM --> ESTATE
       EL_P2P -->|"Received peer transactions"| TXPOOL
+      ENGINE -->|"Received payload for execution validation"| EVM
+      ENGINE -.->|"Payload attributes for local construction"| BUILDER
+      EVM -->|"Execution result for Engine API status handling"| ENGINE
     end
 
     subgraph CL["3 — CONSENSUS LAYER (CL) · CONSENSUS CLIENT"]
       direction LR
       CL_API(["Beacon API<br/>Consensus data and validator operations"])
       CL_CLIENT["Consensus Client process"]
-      BEACON["Beacon Chain processing<br/>Blocks, attestations and consensus state"]
+      BEACON["Beacon Chain processing<br/>Blocks, execution payloads, attestations and state"]
       CSTATE[("Beacon state and fork-choice data<br/>Client-managed storage")]
       CONS_CHECKS["Consensus-side checks<br/>Beacon block and consensus rules"]
       LMD["LMD-GHOST<br/>Current head selection"]
       FFG["Casper FFG<br/>Justification and finality"]
       CL_P2P["Consensus P2P stack<br/>Beacon blocks and attestations"]
-      PROPOSAL["Beacon block assembly<br/>and publication"]
+      PROPOSAL["Beacon block assembly<br/>includes execution payload"]
 
       CL_API <-->|"Consensus API requests / responses"| CL_CLIENT
       CL_CLIENT --> BEACON
@@ -72,6 +75,7 @@ flowchart TB
     CL_CLIENT -.->|"engine_forkchoiceUpdatedVx and engine_getPayloadVx requests"| ENGINE
     CL_CLIENT -->|"engine_newPayloadVx: received payload to validate"| ENGINE
     ENGINE -->|"Payload status, payload ID or built-payload response"| CL_CLIENT
+    CL_CLIENT -.->|"EL status is considered with consensus state"| LMD
   end
 
   subgraph PEERS["6 — TWO DISTINCT PEER-TO-PEER NETWORKS"]
