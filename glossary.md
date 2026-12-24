@@ -54,6 +54,8 @@ Definitions are concise orientation notes, not substitutes for the specification
 | **Receipt** | Protocol data recording a transaction's execution status, cumulative gas accounting, logs, and related fields. |
 | **RLP** | Recursive Length Prefix encoding used in Ethereum protocol data structures, including account and trie-node encodings. |
 | **RLPx** | Encrypted transport used by the execution-layer devp2p stack. |
+| **Pivot block** | A recent execution block selected as the target for snapshot state acquisition; it is a synchronization target, not a consensus finality checkpoint. |
+| **SNAP protocol** | Optional execution P2P satellite protocol for authenticated bulk retrieval of account, storage, and bytecode data; SNAP v2 adds fork-specific BAL-based catch-up. |
 | **Sampling** | Per-slot process of obtaining selected PeerDAS columns to assess data availability. |
 | **State root (stateRoot)** | Cryptographic commitment to the execution world state after the relevant block transition. |
 | **Storage root (storageRoot)** | Root hash committing to one account's persistent storage trie. |
@@ -70,6 +72,7 @@ Definitions are concise orientation notes, not substitutes for the specification
 - [EVM Overview](02-execution-layer/evm-overview.md)
 - [Execution State and Storage](02-execution-layer/state-and-storage.md)
 - [Execution State Transition](02-execution-layer/state-transition.md)
+- [SNAP Protocol](02-execution-layer/snap-protocol.md)
 - [Block-Level Access Lists](02-execution-layer/block-access-lists-and-parallel-execution.md)
 - [Fork Choice](03-consensus-layer/fork-choice.md)
 - [Enshrined PBS](03-consensus-layer/enshrined-proposer-builder-separation.md)

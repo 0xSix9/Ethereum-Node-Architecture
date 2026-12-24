@@ -50,6 +50,7 @@ Use the source that is authoritative for the claim being made. A client README i
 ### Amsterdam / BAL and state pricing
 
 - [EIP-7928 — Block-Level Access Lists](https://eips.ethereum.org/EIPS/eip-7928)
+- [EIP-8189 — SNAP v2](https://eips.ethereum.org/EIPS/eip-8189)
 - [EIP-8037 — State Creation Gas Cost Increase](https://eips.ethereum.org/EIPS/eip-8037)
 - [EIP-8038 — State-Access Gas Cost Update](https://eips.ethereum.org/EIPS/eip-8038)
 - [Amsterdam Engine API specification, pinned execution-apis commit](https://github.com/ethereum/execution-apis/blob/074c220c6a19b89f5c75642c23a44e036c35a60c/src/engine/amsterdam.md)
@@ -77,6 +78,7 @@ Use the source that is authoritative for the claim being made. A client README i
 ## Networking specifications
 
 - [Execution ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)
+- [Execution SNAP Protocol](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)
 - [RLPx Transport](https://github.com/ethereum/devp2p/blob/master/rlpx.md)
 - [Discovery v4](https://github.com/ethereum/devp2p/tree/master/discv4)
 - [Discovery v5](https://github.com/ethereum/devp2p/tree/master/discv5)

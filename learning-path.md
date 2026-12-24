@@ -34,16 +34,14 @@ Understand:
 Read:
 1. [Execution Layer Overview](02-execution-layer/execution-layer-overview.md)
 2. [Execution Clients](02-execution-layer/execution-clients.md)
-3. [SNAP Protocol](02-execution-layer/snap-protocol.md)
-4. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md)
+3. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md)
 4. [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md)
 5. [Transaction Pool](02-execution-layer/txpool.md)
 6. [EVM Overview](02-execution-layer/evm-overview.md)
 7. [State and Storage](02-execution-layer/state-and-storage.md)
 8. [State Transition](02-execution-layer/state-transition.md)
 9. [Block Import and Validation](02-execution-layer/block-import.md) — connect parent-state resolution, execution commitments, CL block processing, Engine API status, and canonicalization.
-10. [SNAP Protocol](02-execution-layer/snap-protocol.md) — understand authenticated snapshot transfer, pivot state, range proofs, and fork-aware catch-up.
-11. [Block-Level Access Lists and Parallel Execution](02-execution-layer/block-access-lists-and-parallel-execution.md) — read as Amsterdam / Glamsterdam testnet design, not current Mainnet behavior.
+10. [Block-Level Access Lists and Parallel Execution](02-execution-layer/block-access-lists-and-parallel-execution.md) — read as Amsterdam / Glamsterdam testnet design, not current Mainnet behavior.
 
 **Checkpoint:** explain how a signed transaction is admitted by one node, propagated, selected for a payload, executed in order, and reflected in the state root. Explain why txpool policy is not consensus and why a parallel implementation must preserve ordered execution semantics.
 
