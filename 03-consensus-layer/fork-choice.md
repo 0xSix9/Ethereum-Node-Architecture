@@ -59,5 +59,5 @@ flowchart TB
 ## Primary sources
 
 - [Ethereum Gasper overview](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/)
-- [Consensus Specifications — Fork Choice](https://github.com/ethereum/consensus-specs/tree/master/specs/phase0/fork-choice)
+- [Consensus Specifications — Fork Choice](https://github.com/ethereum/consensus-specs/tree/master/specs/phase0/fork-choice.md)
 - [Consensus Specifications](https://github.com/ethereum/consensus-specs)
