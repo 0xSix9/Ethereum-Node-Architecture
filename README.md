@@ -31,7 +31,7 @@ This repository teaches the architecture behind the software—not just how to s
 | Area | What it covers |
 |---|---|
 | [01 — Node Overview](01-node-overview/) | Node/client roles, the post-Merge architecture, and node operating models |
-| [02 — Execution Layer](02-execution-layer/) | Execution clients, transaction lifecycle, txpool, EVM, state, storage, block import, and execution validation |
+| [02 — Execution Layer](02-execution-layer/) | Execution clients, transaction lifecycle, txpool, EVM, state, storage, SNAP synchronization, block import, and execution validation |
 | [03 — Consensus Layer](03-consensus-layer/) | Beacon Chain, Proof of Stake, attestations, fork choice, reorganization, finality, block proposals, PBS, and ePBS |
 | [04 — Validator Client](04-validator-client/) | Validator duties, signing, lifecycle, key custody, and operations |
 | [05 — Client Communication](05-client-communication/) | Execution JSON-RPC, Beacon API, Engine API, and cross-client workflows |
@@ -71,6 +71,7 @@ The repository uses **editable Mermaid diagrams** stored beside the relevant exp
 - [Node architecture](diagrams/node-architecture.md)
 - [Transaction flow](diagrams/transaction-flow.md)
 - [Block import and chain reorganization](diagrams/block-import-and-reorganization.md)
+- [SNAP protocol](02-execution-layer/snap-protocol.md)
 - [Engine API workflows](diagrams/engine-api-workflows.md)
 - [Block production](diagrams/block-production-flow.md)
 - [PeerDAS data availability](diagrams/peer-das-data-availability.md)
