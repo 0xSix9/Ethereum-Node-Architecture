@@ -1,26 +1,30 @@
 # Ethereum Node Types
 
-اصطلاح «نوع نود» می‌تواند به دو موضوع متفاوت اشاره کند: میزان داده‌ای که نود نگه می‌دارد و نقشی که اپراتور در شبکه دارد.
+The term "node type" can refer to two different concepts: how much blockchain data a node stores and what operational role its operator performs.
 
-## دسته‌بندی بر اساس داده و همگام‌سازی
+## Categories Based on Data and Synchronization
 
 ### Full Node
-داده‌های لازم برای اعتبارسنجی زنجیره و ارائه وضعیت جاری را نگه می‌دارد. جزئیات نگهداری تاریخچه و روش pruning به کلاینت و تنظیمات آن وابسته است.
+
+A Full Node stores the data needed to validate the chain and follow the current state. The amount of historical data retained, and the use of pruning, depend on the client and its configuration.
 
 ### Archive Node
-علاوه بر وضعیت جاری، تاریخچه گسترده‌ای از stateهای گذشته را نگه می‌دارد تا پرس‌وجوهای تاریخی عمیق‌تری ممکن شود. هزینه ذخیره‌سازی آن به‌مراتب بیشتر است.
+
+An Archive Node retains extensive historical state in addition to the current state, enabling deeper queries against past blockchain states. Its storage requirements are substantially higher.
 
 ### Light Client
-برای کاهش منابع موردنیاز، به‌جای نگهداری و اجرای کامل همه داده‌ها از داده‌ها و اثبات‌های خلاصه‌شده استفاده می‌کند. سطح تضمین و قابلیت‌ها به پیاده‌سازی light client بستگی دارد.
 
-## دسته‌بندی بر اساس نقش
+A Light Client reduces resource requirements by relying on summarized data and cryptographic proofs instead of storing and executing all network data. Its guarantees and capabilities depend on the implementation.
 
-- **Non-validator node:** زنجیره را دنبال می‌کند و API یا خدمات شبکه ارائه می‌دهد، اما وظایف Validator را انجام نمی‌دهد.
-- **Validator setup:** علاوه بر EL و CL، یک Validator Client و کلیدهای Validator دارد و در صورت فعال بودن، وظایف اجماع را انجام می‌دهد.
+## Categories Based on Operational Role
 
-## این دسته‌ها هم‌سطح نیستند
+- **Non-validator node:** Follows the chain and may provide APIs or network services, but does not perform validator duties.
+- **Validator setup:** Runs an Execution Client, a Consensus Client, and a Validator Client with validator keys, allowing it to perform consensus duties when active.
 
-Full / Archive / Light درباره داده و روش همگام‌سازی‌اند؛ Validator درباره نقش عملیاتی است. برای مثال، یک اپراتور می‌تواند یک Full Node داشته باشد و روی همان زیرساخت، Validator نیز اجرا کند.
+## These Categories Are Not Equivalent
 
-## منابع
+Full / Archive / Light describes data retention and synchronization. Validator describes an operational role. For example, an operator can run a Full Node and operate validators using the same underlying node infrastructure.
+
+## References
+
 - [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
