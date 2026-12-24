@@ -1,18 +1,18 @@
 # Validator Client Overview
 
-Validator Client نرم‌افزاری است که وظایف Validator را مدیریت می‌کند و معمولاً به Consensus Client متصل است.
+A Validator Client is software that manages validator duties and is typically connected to a Consensus Client.
 
-## مسئولیت‌ها
+## Responsibilities
 
-- دسترسی به کلیدهای Validator از طریق روش پیکربندی‌شده.
-- دریافت وظایف proposal و attestation.
-- امضای پیام‌های اجماع.
-- ارسال پیام‌های امضاشده به Consensus Client برای انتشار.
+- Access validator keys through the configured key-management method.
+- Receive block proposal and attestation duties.
+- Sign consensus messages.
+- Return signed messages to the Consensus Client for publication.
 
-## ارتباط با دیگر مؤلفه‌ها
+## Interaction with Other Components
 
-Validator Client برای اجرای وظایف به Consensus Client نیاز دارد. Consensus Client نیز برای بررسی و آماده‌سازی payload اجرایی با Execution Client ارتباط برقرار می‌کند.
+The Validator Client relies on the Consensus Client to perform validator duties. The Consensus Client, in turn, communicates with the Execution Client to validate and prepare execution payloads.
 
-## نکته امنیتی عملیاتی
+## Operational Security
 
-کلیدهای Validator حساس‌اند. روش نگهداری کلید، دسترسی فایل‌ها، remote signer، backup و جداسازی محیط‌ها باید بر اساس مستندات رسمی کلاینت انتخاب شوند.
+Validator keys are sensitive. Key storage, file permissions, remote signers, backups, and environment separation should be configured according to the official documentation for the selected client.
