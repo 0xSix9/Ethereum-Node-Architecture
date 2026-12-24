@@ -6,7 +6,7 @@ The **SNAP protocol** is an optional execution-layer peer protocol for transferr
 
 SNAP is a satellite protocol: peers use it alongside ETH. ETH supplies chain status, block progression, and the peer context needed to track a moving chain; SNAP supplies bulk state data. The receiver must still verify the downloaded data against authenticated execution commitments.
 
-This chapter describes the protocol model and highlights the fork-specific SNAP v2 design. Exact message versions and support must be checked against the selected client release and network.
+This chapter describes the protocol model and highlights the fork-specific SNAP v2 design. The upstream network specification was checked at commit [42ceb27](https://github.com/ethereum/network-specs/commit/42ceb27d730e562009d3a18dd0737e334623f356) (23 December 2026). Exact message versions and support must still be checked against the selected client release and network.
 
 ## Where SNAP fits in synchronization
 
@@ -111,8 +111,8 @@ Do not infer that a node is fully synchronized merely because bulk state downloa
 
 ## Primary sources
 
-- [Ethereum SNAP protocol specification](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)
-- [Ethereum ETH wire protocol](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)
+- [Ethereum SNAP protocol specification](https://github.com/ethereum/network-specs/blob/42ceb27d730e562009d3a18dd0737e334623f356/execution/snap.md)
+- [Ethereum ETH wire protocol](https://github.com/ethereum/network-specs/blob/42ceb27d730e562009d3a18dd0737e334623f356/execution/eth.md)
 - [EIP-7928 — Block-Level Access Lists](https://eips.ethereum.org/EIPS/eip-7928)
 - [EIP-8189 — SNAP v2](https://eips.ethereum.org/EIPS/eip-8189)
 - [Execution Specifications](https://github.com/ethereum/execution-specs)

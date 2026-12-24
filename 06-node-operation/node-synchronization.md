@@ -54,7 +54,7 @@ Check:
 
 - [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
 - [Consensus Specifications](https://github.com/ethereum/consensus-specs)
-- [Ethereum SNAP Protocol](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)
-- [Ethereum ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)
+- [Ethereum SNAP Protocol](https://github.com/ethereum/network-specs/blob/42ceb27d730e562009d3a18dd0737e334623f356/execution/snap.md)
+- [Ethereum ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/42ceb27d730e562009d3a18dd0737e334623f356/execution/eth.md)
 - [Geth documentation](https://geth.ethereum.org/docs)
 - [Lighthouse documentation](https://lighthouse-book.sigmaprime.io/)

@@ -36,7 +36,7 @@ Execution clients must defend against malformed messages, oversized payloads, pe
 
 ## Sources
 
-- [Ethereum ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)
-- [Ethereum SNAP Protocol](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)
+- [Ethereum ETH Wire Protocol](https://github.com/ethereum/network-specs/blob/42ceb27d730e562009d3a18dd0737e334623f356/execution/eth.md)
+- [Ethereum SNAP Protocol](https://github.com/ethereum/network-specs/blob/42ceb27d730e562009d3a18dd0737e334623f356/execution/snap.md)
 - [RLPx Transport Specification](https://github.com/ethereum/devp2p/blob/master/rlpx.md)
 - [Ethereum devp2p](https://github.com/ethereum/devp2p)
