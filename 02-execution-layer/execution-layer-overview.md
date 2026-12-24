@@ -9,7 +9,7 @@ An Execution Client is one implementation of those rules. It does not independen
 ## Core responsibilities
 
 1. **Transaction handling:** accept signed transactions through configured interfaces, apply local admission policy, and maintain a transaction pool.
-2. **P2P exchange:** propagate execution transactions and exchange execution-chain data with peers.
+2. **P2P exchange:** propagate execution transactions and exchange execution-chain data with peers; use the optional SNAP protocol for authenticated bulk state transfer during supported synchronization modes.
 3. **EVM execution:** execute transactions in order using the fork-specific EVM rules and gas schedule.
 4. **State transition:** derive the post-state and execution commitments for a candidate or received payload.
 5. **Payload construction:** build an execution payload when requested by the CL, using payload attributes and a client-specific selection strategy.
@@ -39,6 +39,7 @@ See [Protocol and Fork Status](../protocol-status.md), [Block-Level Access Lists
 ## Topics in this section
 
 - [Execution Clients](execution-clients.md)
+- [SNAP Protocol](snap-protocol.md)
 - [Transaction Lifecycle](transaction-lifecycle.md)
 - [Transaction Pool](txpool.md)
 - [EVM Overview](evm-overview.md)

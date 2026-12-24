@@ -7,7 +7,7 @@
 | Upgrade | Execution / consensus names | Status at this snapshot | What this repository treats as active |
 |---|---|---|---|
 | Fusaka | Osaka / Fulu | Active on Ethereum Mainnet since 3 December 2025 | PeerDAS and the other activated Fusaka rules are part of the Mainnet architecture. |
-| Glamsterdam | Amsterdam / Gloas | Active on Sepolia since 6 October 2026 and Hoodi since 15 December 2026; not activated on Mainnet | ePBS, Gloas fork-choice changes, Block-Level Access Lists, and associated gas/resource changes are explained as **testnet/future-fork behavior**, not current Mainnet rules. |
+| Glamsterdam | Amsterdam / Gloas | Active on Sepolia since 6 October 2026 and Hoodi since 15 December 2026; not activated on Mainnet | ePBS, Gloas fork-choice changes, Block-Level Access Lists, Amsterdam-specific SNAP v2 / BAL synchronization, and associated gas/resource changes are explained as **testnet/future-fork behavior**, not current Mainnet rules. |
 | Hegotá | Bogotá / Heze | Development-network testing | Treat as research/development material only. Do not assume its proposals are finalized or active on public testnets or Mainnet. |
 
 The ethereum.org Glamsterdam roadmap page lists 26 January 2027 as the expected Mainnet date but explicitly marks it unconfirmed. The Ethereum Foundation's 1 December Hoodi reschedule announcement lists Mainnet activation as TBD. Therefore, this repository records Glamsterdam Mainnet activation as **not active; expected date unconfirmed**. Re-check official release announcements before publishing an activation date.
@@ -33,6 +33,7 @@ Read:
 - [Enshrined Proposer-Builder Separation](03-consensus-layer/enshrined-proposer-builder-separation.md)
 - [ePBS / Gloas diagram](diagrams/enshrined-pbs-gloas.md)
 - [Block-Level Access Lists and Parallel Execution](02-execution-layer/block-access-lists-and-parallel-execution.md)
+- [SNAP Protocol](02-execution-layer/snap-protocol.md) — SNAP v2 adds BAL-based state catch-up for Amsterdam.
 - [Block access-list diagram](diagrams/block-access-lists-and-parallel-execution.md)
 
 The ePBS and BAL chapters are deliberately labeled as fork-specific. Their presence in this repository does not mean current Mainnet nodes already follow Gloas or Amsterdam.
@@ -62,6 +63,7 @@ The following upstream repositories were checked at the stated commits. These ar
 - [EIP-7594 — PeerDAS](https://eips.ethereum.org/EIPS/eip-7594)
 - [EIP-7732 — Enshrined Proposer-Builder Separation](https://eips.ethereum.org/EIPS/eip-7732)
 - [EIP-7928 — Block-Level Access Lists](https://eips.ethereum.org/EIPS/eip-7928)
+- [EIP-8189 — SNAP v2](https://eips.ethereum.org/EIPS/eip-8189)
 - [EIP-8037 — State Creation Gas Cost Increase](https://eips.ethereum.org/EIPS/eip-8037)
 - [EIP-8038 — State-Access Gas Cost Update](https://eips.ethereum.org/EIPS/eip-8038)
 
