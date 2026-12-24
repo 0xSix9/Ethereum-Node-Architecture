@@ -1,13 +1,13 @@
 # Ethereum Node Architecture
 
-## نمای کلی
+## Overview
 
-پس از The Merge، یک نود کامل اتریوم معمولاً از دو کلاینت اصلی تشکیل می‌شود:
+Since The Merge, a typical Ethereum node consists of two core clients:
 
-1. **Execution Client (EL):** اجرای تراکنش‌ها و نگهداری Execution State.
-2. **Consensus Client (CL):** دنبال‌کردن Beacon Chain و اجرای قواعد اجماع Proof of Stake.
+1. **Execution Client (EL):** Executes transactions and maintains the Execution State.
+2. **Consensus Client (CL):** Follows the Beacon Chain and applies Proof of Stake consensus rules.
 
-این دو کلاینت از طریق **Engine API** با یکدیگر ارتباط برقرار می‌کنند. در صورت اجرای Validator، یک **Validator Client** نیز به Consensus Client متصل می‌شود.
+These clients communicate through the **Engine API**. When validators are operated, a **Validator Client** is also connected to the Consensus Client.
 
 ```mermaid
 flowchart TB
@@ -26,27 +26,27 @@ flowchart TB
     end
     VC[Validator Client]
     EC <-->|Engine API| CC
-    VC <-->|Validator duties / Beacon API| CC
+    VC <-->|Validator Duties / Beacon API| CC
   end
   APP --> RPC --> EC
 ```
 
-## نقش هر مؤلفه
+## Component Responsibilities
 
-| مؤلفه | مسئولیت |
+| Component | Responsibility |
 |---|---|
-| Execution Client | دریافت تراکنش‌ها، اجرای EVM، ساخت و اعتبارسنجی payload اجرایی |
-| Consensus Client | همگام‌سازی Beacon Chain، fork choice، attestations و finality |
-| Validator Client | مدیریت کلیدهای Validator و ارسال پیام‌های امضاشده برای وظایف اجماع |
+| Execution Client | Receives transactions, executes the EVM, and builds or validates execution payloads |
+| Consensus Client | Synchronizes the Beacon Chain and handles fork choice, attestations, and finality |
+| Validator Client | Manages validator keys and signs messages required for validator duties |
 
-Validator Client یک لایه پروتکلی هم‌سطح EL و CL نیست؛ نرم‌افزاری مکمل برای اپراتور Validator است.
+The Validator Client is not a third protocol layer equivalent to the EL and CL. It is supporting software used by validator operators.
 
-## رابط‌ها را با لایه‌ها اشتباه نگیریم
+## Do Not Confuse Layers with Interfaces
 
-- **Engine API:** ارتباط داخلی EL و CL.
-- **Execution JSON-RPC:** رابط برنامه‌ها با Execution Client.
-- **Beacon API:** رابط Consensus Client و ابزارهایی مانند Validator Client.
+- **Engine API:** Internal communication between the EL and CL.
+- **Execution JSON-RPC:** Application interface to an Execution Client.
+- **Beacon API:** Interface to a Consensus Client and tools such as Validator Clients.
 
-## نکته
+## Note
 
-این نمودار مفهومی است. جزئیات deployment، ارتباطات P2P، builderها و اجزای اختیاری در آن نمایش داده نشده‌اند.
+This is a conceptual diagram. It does not show every deployment option, P2P connection, builder component, or optional service.
