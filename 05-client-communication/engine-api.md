@@ -1,22 +1,23 @@
 # Engine API
 
-Engine API رابط ارتباطی میان Execution Client و Consensus Client در معماری پس از The Merge است.
+The Engine API is the communication interface between the Execution Client and Consensus Client in Ethereum's post-Merge architecture.
 
-## چرا لازم است؟
+## Why Is It Needed?
 
-EL و CL مسئولیت‌های جداگانه دارند، اما برای ساخت و اعتبارسنجی بلاک باید اطلاعات را مبادله کنند. Engine API این هماهنگی را فراهم می‌کند.
+The EL and CL have separate responsibilities, but they must exchange information to build and validate blocks. The Engine API provides this coordination.
 
-## نمونه خانواده متدها
+## Examples of Engine API Methods
 
-- `engine_newPayload`: ارائه payload برای بررسی Execution.
-- `engine_forkchoiceUpdated`: اطلاع‌رسانی وضعیت fork choice و در شرایط مناسب درخواست ساخت payload.
-- `engine_getPayload`: دریافت payload ساخته‌شده.
+- `engine_newPayload`: Submits an execution payload for validation.
+- `engine_forkchoiceUpdated`: Updates fork-choice information and, when appropriate, requests payload construction.
+- `engine_getPayload`: Retrieves a previously requested execution payload.
 
-نام و رفتار دقیق متدها و نسخه‌ها تابع Engine API Specification و fork فعال شبکه است.
+The exact method names, versions, and behavior are defined by the Engine API Specification and depend on the active network fork.
 
-## امنیت ارتباط
+## Securing the Interface
 
-Engine API معمولاً روی رابط خصوصی و محافظت‌شده با JWT authentication ارائه می‌شود. نباید آن را بدون محدودیت روی اینترنت عمومی expose کرد.
+The Engine API is generally exposed through a private interface protected by JWT authentication. It should not be exposed without restrictions to the public internet.
 
-## مرجع
-- [Execution APIs repository](https://github.com/ethereum/execution-apis)
+## Reference
+
+- [Execution APIs Repository](https://github.com/ethereum/execution-apis)
