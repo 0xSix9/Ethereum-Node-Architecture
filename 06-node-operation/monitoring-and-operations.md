@@ -22,6 +22,14 @@ A post-Merge node is healthy only when its Execution Client and Consensus Client
 - Engine API connectivity and execution payload status;
 - Beacon database size and disk I/O.
 
+### Consensus data availability (Fusaka / PeerDAS)
+- column-subnet connectivity and peer diversity;
+- missing / delayed data-column sidecars and sampling failures;
+- custody storage and retention health;
+- reconstruction activity, bandwidth, disk, and CPU pressure.
+
+The metric names are client-specific. A node that is otherwise synchronized can still have a degraded data-availability view if its column peers or sidecar retrieval are unhealthy.
+
 ### Validator Client and signer
 - validator duties received and completed;
 - attestation inclusion and proposal success;

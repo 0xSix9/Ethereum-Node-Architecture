@@ -1,5 +1,7 @@
 # Engine API Workflows
 
+> **Fork scope:** The two EL–CL workflows below describe the Engine API boundary. Their exact payload structures and method versions depend on the active fork. ePBS adds a separate Gloas consensus bid / envelope / PTC workflow; it does not replace the local Engine API. Gloas is testnet / future-Mainnet behavior in the 24 December 2026 snapshot. See [Protocol and Fork Status](../protocol-status.md) and [Enshrined PBS](../03-consensus-layer/enshrined-proposer-builder-separation.md).
+
 The Engine API has multiple call families. Two workflows are especially important and must be understood separately.
 
 ## Workflow 1: payload construction

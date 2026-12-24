@@ -1,6 +1,6 @@
 # Transaction Flow
 
-The diagram shows the common public-transaction path. Private order flow and externally built payloads can bypass a node's public txpool, and local txpool admission is implementation-specific.
+The diagram shows the common public-transaction path for the current Mainnet payload model in the 24 December 2026 snapshot. Private order flow and externally built payloads can bypass a node's public txpool, and local txpool admission is implementation-specific. Gloas / ePBS changes the proposal and payload-reveal path; see [Enshrined PBS](../03-consensus-layer/enshrined-proposer-builder-separation.md) and [Protocol and Fork Status](../protocol-status.md).
 
 ```mermaid
 flowchart TD

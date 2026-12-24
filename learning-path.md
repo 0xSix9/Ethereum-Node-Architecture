@@ -1,6 +1,8 @@
 # Learning Path: Ethereum Node Architecture
 
-This path is dependency-aware. First build a correct mental model, then study the execution, consensus, networking, and implementation details. The [Architecture Overview Map](diagrams/node-architecture.md) is the visual index for the repository: read its numbered regions before diving into the detailed chapters.
+This path is dependency-aware. First build a correct mental model, then study execution, consensus, networking, client interfaces, and implementation details. The [Architecture Overview Map](diagrams/node-architecture.md) is the visual index for this repository.
+
+> **Fork context:** read [Protocol and Fork Status](protocol-status.md) before studying a fork-specific feature. The general path distinguishes current Mainnet behavior from Glamsterdam testnet / future-Mainnet rules.
 
 ## Stage 0 — Required foundations
 
@@ -16,13 +18,14 @@ Read:
 1. [Architecture Overview Map](diagrams/node-architecture.md)
 2. [Node Architecture](01-node-overview/node-architecture.md)
 3. [Node Types](01-node-overview/node-types.md)
+4. [Protocol and Fork Status](protocol-status.md)
 
 Understand:
 - why an Ethereum node uses both an EL and a CL;
-- why a validator client is optional and operationally distinct;
+- why a Validator Client is optional and operationally distinct;
 - why the Engine API, Execution JSON-RPC, and Beacon API are separate interfaces;
 - why EL and CL have distinct peer networks;
-- why execution validity and consensus validity are separate checks.
+- why execution validity, consensus validity, and data availability are separate questions.
 
 **Checkpoint:** redraw the architecture map from memory and label every process, peer network, API boundary, and trust boundary.
 
@@ -37,8 +40,9 @@ Read:
 6. [EVM Overview](02-execution-layer/evm-overview.md)
 7. [State and Storage](02-execution-layer/state-and-storage.md)
 8. [State Transition](02-execution-layer/state-transition.md)
+9. [Block-Level Access Lists and Parallel Execution](02-execution-layer/block-access-lists-and-parallel-execution.md) — read as Amsterdam / Glamsterdam testnet design, not current Mainnet behavior.
 
-**Checkpoint:** explain how a signed transaction is admitted by one node, propagated, selected for a payload, executed in order, and reflected in the state root. Explain why txpool policy is not consensus.
+**Checkpoint:** explain how a signed transaction is admitted by one node, propagated, selected for a payload, executed in order, and reflected in the state root. Explain why txpool policy is not consensus and why a parallel implementation must preserve ordered execution semantics.
 
 ## Stage 3 — Consensus internals
 
@@ -51,9 +55,10 @@ Read:
 6. [Finality](03-consensus-layer/finality.md)
 7. [Sync Committees](03-consensus-layer/sync-committees.md)
 8. [Block Proposal](03-consensus-layer/block-proposal.md)
-9. [Proposer-Builder Separation](03-consensus-layer/proposer-builder-separation.md)
+9. [External PBS and MEV-Boost](03-consensus-layer/proposer-builder-separation.md)
+10. [Enshrined PBS / Gloas](03-consensus-layer/enshrined-proposer-builder-separation.md) — testnet / future-fork model.
 
-**Checkpoint:** distinguish head selection from checkpoint finality. Explain what an attestation votes for and how validator messages contribute to the fork-choice and finality mechanisms.
+**Checkpoint:** distinguish head selection from checkpoint finality. Explain what an ordinary attestation votes for, how PTC payload attestations differ, and how ePBS separates the bid from the later payload reveal.
 
 ## Stage 4 — Interfaces and cross-client workflows
 
@@ -63,17 +68,18 @@ Read:
 3. [Execution–Consensus Communication](05-client-communication/execution-consensus-communication.md)
 4. [Beacon API](05-client-communication/beacon-api.md)
 
-**Checkpoint:** draw separate payload-building and payload-validation diagrams. Explain which interface a wallet, validator client, and consensus client use.
+**Checkpoint:** draw separate payload-building and payload-validation diagrams. Explain which interface a wallet, Validator Client, and Consensus Client use. For Gloas, distinguish consensus bid / envelope networking from the local Engine API.
 
-## Stage 5 — P2P networking
+## Stage 5 — P2P networking and data availability
 
 Read:
 1. [Networking Overview](07-networking/overview.md)
 2. [Execution Network](07-networking/execution-network.md)
 3. [Consensus Network](07-networking/consensus-network.md)
-4. [Discovery and Peer Management](07-networking/discovery-and-peer-management.md)
+4. [PeerDAS and Data Availability](07-networking/peer-das-and-data-availability.md)
+5. [Discovery and Peer Management](07-networking/discovery-and-peer-management.md)
 
-**Checkpoint:** describe the transport, discovery, gossip, and request/response layers without conflating EL and CL networks.
+**Checkpoint:** describe transport, discovery, gossip, and request/response without conflating EL and CL networks. Explain the difference between custody, sampling, KZG cell verification, and reconstruction.
 
 ## Stage 6 — Validator and node operations
 
@@ -88,50 +94,51 @@ Read:
 8. [Node Security](06-node-operation/node-security.md)
 9. [Monitoring and Operations](06-node-operation/monitoring-and-operations.md)
 
-**Checkpoint:** be able to reason about weak-subjectivity checkpoints, slashing risks, JWT boundaries, RPC exposure, data retention, and client health.
+**Checkpoint:** reason about weak-subjectivity checkpoints, slashing risks, JWT boundaries, RPC exposure, data retention, PeerDAS availability monitoring, and client health.
 
 ## Focused learning tracks
 
-The general stages above provide shared foundations. Choose a focused route based on the questions you want to answer. Both tracks begin with the [Architecture Overview Map](diagrams/node-architecture.md).
+The general stages provide shared foundations. Choose a focused route based on the questions you want to answer. Both tracks begin with the [Architecture Overview Map](diagrams/node-architecture.md).
 
 ### Track A: Smart Contract Developer
 
 **Goal:** understand the node infrastructure that applications depend on, especially transaction submission, execution, state, and confirmation assumptions.
 
-1. [Architecture Overview Map](diagrams/node-architecture.md) — inspect the numbered regions and identify the major boundaries.
+1. [Architecture Overview Map](diagrams/node-architecture.md) — identify the major boundaries.
 2. [What Is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md) — distinguish a node, a client, and a validator.
 3. [Node Architecture](01-node-overview/node-architecture.md) — understand EL, CL, APIs, and P2P boundaries.
-3. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md) — learn how wallets and dApps query a node and submit signed transactions.
-4. [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md) — trace a transaction from submission through inclusion and execution.
-5. [Transaction Pool](02-execution-layer/txpool.md) — understand local admission, propagation, replacement, and why a txpool is not global.
-6. [EVM Overview](02-execution-layer/evm-overview.md) and [State Transition](02-execution-layer/state-transition.md) — connect ordered execution to protocol state changes.
-7. [State and Storage](02-execution-layer/state-and-storage.md) — understand state roots, account/storage commitments, and proofs.
-8. [Engine API Workflows](05-client-communication/engine-api-workflows.md) — distinguish payload construction from payload validation.
-9. [Beacon Chain](03-consensus-layer/beacon-chain.md) and [Block Proposal](03-consensus-layer/block-proposal.md) — understand how an execution payload is included in a Beacon block.
-10. [Fork Choice and Gasper](03-consensus-layer/fork-choice.md) and [Finality](03-consensus-layer/finality.md) — reason about canonical head, reorganization, and finalized checkpoints.
-11. [Networking Overview](07-networking/overview.md) — understand why EL and CL use separate peer networks.
+4. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md) — learn how wallets and dApps query a node and submit signed transactions.
+5. [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md) — trace a transaction from submission through inclusion and execution.
+6. [Transaction Pool](02-execution-layer/txpool.md) — understand local admission, propagation, replacement, and why a txpool is not global.
+7. [EVM Overview](02-execution-layer/evm-overview.md) and [State Transition](02-execution-layer/state-transition.md) — connect ordered execution to state changes.
+8. [State and Storage](02-execution-layer/state-and-storage.md) — understand state roots, account/storage commitments, and proofs.
+9. [Engine API Workflows](05-client-communication/engine-api-workflows.md) — distinguish payload construction from payload validation.
+10. [Beacon Chain](03-consensus-layer/beacon-chain.md) and [Block Proposal](03-consensus-layer/block-proposal.md) — understand how execution payload data becomes part of a Beacon proposal under the relevant fork.
+11. [Fork Choice and Finality](03-consensus-layer/fork-choice.md) and [Finality](03-consensus-layer/finality.md) — reason about canonical head, reorganization, and finalized checkpoints.
+12. [PeerDAS](07-networking/peer-das-and-data-availability.md) — understand why blob-data availability is distinct from execution success.
+13. [Protocol Status](protocol-status.md) — identify which assumptions differ between Mainnet and upcoming forks.
 
-**Checkpoint project:** trace one signed transaction from JSON-RPC submission to receipt, then explain what additional consensus evidence is needed before treating its containing block as finalized.
+**Checkpoint project:** trace one signed transaction from JSON-RPC submission to receipt, then explain what additional consensus evidence is needed before treating its containing block as finalized. For a blob transaction, identify the data-availability path separately from execution.
 
 ### Track B: Smart Contract Security Researcher
 
-**Goal:** understand node, API, protocol, and infrastructure trust assumptions that can affect the data and execution environment observed by smart contracts and DeFi applications.
+**Goal:** understand node, API, protocol, and infrastructure trust assumptions that can affect data and execution observed by smart contracts and DeFi applications.
 
 1. [Architecture Overview Map](diagrams/node-architecture.md) and [Node Architecture](01-node-overview/node-architecture.md) — identify all processes, APIs, peer networks, and trust boundaries.
 2. [Node Security](06-node-operation/node-security.md) — map RPC exposure, Engine API authentication, validator-key custody, host security, and operational controls.
 3. [Execution JSON-RPC](05-client-communication/execution-json-rpc.md) and [Beacon API](05-client-communication/beacon-api.md) — distinguish provider responses from independently verified data and identify privileged endpoints.
 4. [Engine API](05-client-communication/engine-api.md) and [Execution–Consensus Communication](05-client-communication/execution-consensus-communication.md) — understand the local EL–CL trust boundary and execution-status handling.
-5. [Transaction Pool](02-execution-layer/txpool.md), [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md), and [Block Proposal](03-consensus-layer/block-proposal.md) — study local admission policy, propagation, replacement, transaction ordering, and private order flow.
-6. [Proposer-Builder Separation](03-consensus-layer/proposer-builder-separation.md) — study external builder and relay dependencies, payload delivery, censorship, and availability assumptions.
-7. [Execution Clients](02-execution-layer/execution-clients.md), [State Transition](02-execution-layer/state-transition.md), and [State and Storage](02-execution-layer/state-and-storage.md) — compare deterministic protocol rules with client-specific implementations and storage assumptions.
-8. [Fork Choice and Gasper](03-consensus-layer/fork-choice.md), [Finality](03-consensus-layer/finality.md), and [Attestations](03-consensus-layer/attestations.md) — reason about head selection, reorganization, finality, and validator-message assumptions.
-9. [Execution Network](07-networking/execution-network.md) and [Consensus Network](07-networking/consensus-network.md) — study peer discovery, message validation, gossip, peer scoring, and resource-exhaustion surfaces.
-10. [Validator Overview](04-validator-client/validator-overview.md), [Validator Lifecycle](04-validator-client/validator-lifecycle.md), and [Validator Operations](04-validator-client/validator-operations.md) — understand signing authority, slashing risks, and key-management boundaries.
-11. [Node Synchronization](06-node-operation/node-synchronization.md), [Light Client](06-node-operation/light-client.md), and [Monitoring and Operations](06-node-operation/monitoring-and-operations.md) — study synchronization assumptions, proof verification, observability, and operational failure modes.
+5. [Transaction Pool](02-execution-layer/txpool.md), [Transaction Lifecycle](02-execution-layer/transaction-lifecycle.md), and [Block Proposal](03-consensus-layer/block-proposal.md) — study local admission policy, propagation, replacement, ordering, and private order flow.
+6. [External PBS](03-consensus-layer/proposer-builder-separation.md) and [ePBS](03-consensus-layer/enshrined-proposer-builder-separation.md) — compare relay trust with protocol-level bid, reveal, timeliness, and payment rules.
+7. [PeerDAS and Data Availability](07-networking/peer-das-and-data-availability.md) — study sampling assumptions, peer diversity, sidecar validation, and availability failures.
+8. [Execution Clients](02-execution-layer/execution-clients.md), [State Transition](02-execution-layer/state-transition.md), [State and Storage](02-execution-layer/state-and-storage.md), and [Block Access Lists](02-execution-layer/block-access-lists-and-parallel-execution.md) — compare deterministic rules with client-specific implementation and dependency handling.
+9. [Fork Choice](03-consensus-layer/fork-choice.md), [Finality](03-consensus-layer/finality.md), and [Attestations](03-consensus-layer/attestations.md) — reason about head selection, reorganization, finality, and PTC assumptions.
+10. [Execution Network](07-networking/execution-network.md) and [Consensus Network](07-networking/consensus-network.md) — study discovery, message validation, gossip, peer scoring, and resource-exhaustion surfaces.
+11. [Validator Operations](04-validator-client/validator-operations.md), [Node Synchronization](06-node-operation/node-synchronization.md), [Light Client](06-node-operation/light-client.md), and [Monitoring](06-node-operation/monitoring-and-operations.md) — study signing authority, weak subjectivity, proof authentication, and operational failure modes.
 
-**Checkpoint project:** choose one trust boundary (RPC, Engine API, P2P, or validator signing). Document the asset, caller, assumptions, validation point, failure mode, and potential application-level consequence, with primary-source and client-version references.
+**Checkpoint project:** choose one trust boundary (RPC, Engine API, P2P, PeerDAS, builder / relay, or validator signing). Document the asset, caller, assumptions, validation point, failure mode, and potential application-level consequence, with primary-source and client-version references.
 
-**Coverage note:** these chapters establish architectural and security foundations. They do not yet constitute a complete attack catalogue, a formal threat model for every client, or a set of hands-on exploit labs. Treat those as separate future work rather than assuming the current documentation covers them.
+**Coverage note:** these chapters establish architectural and security foundations. They are not a complete attack catalogue, formal threat model for every client, or a set of exploit labs. Treat those as separate work rather than assuming the current documentation covers them.
 
 ## Stage 7 — Real implementation study
 
@@ -143,9 +150,9 @@ Suggested starting points:
 
 For each implementation study:
 1. Pin the exact release tag or commit.
-2. Locate the relevant API handler, state transition, networking, or fork-choice component.
+2. Locate the relevant API handler, state transition, networking, fork-choice, PeerDAS, or payload-processing component.
 3. Trace a real call or message from input to state change.
 4. Compare behavior to the fork-specific specification.
 5. Record where the implementation adds caching, concurrency, persistence, or operational policy.
 
-**Final project:** trace one transaction from JSON-RPC submission through local pool admission, peer propagation, payload construction, EVM execution, Beacon block proposal, fork choice, and finality. Document every cross-client boundary and the evidence for each step.
+**Final project:** trace one transaction from JSON-RPC submission through local pool admission, peer propagation, payload construction, EVM execution, Beacon proposal, fork choice, and finality. Then trace a blob transaction's data-availability path and compare the Mainnet payload model with the Gloas testnet bid / reveal model. Document each cross-client boundary and the evidence for each step.

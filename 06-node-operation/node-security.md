@@ -49,6 +49,16 @@ A backup restored without the correct signing history can be dangerous. Recovery
 
 Protect databases from unsafe concurrent access and untested backup/restore operations. A database backup is useful only if restore has been tested. Maintain sufficient disk headroom and monitor I/O latency; a full disk can cause a node to stop functioning.
 
+## 7. Data-availability and builder trust boundaries
+
+### PeerDAS
+
+PeerDAS adds consensus P2P column gossip, sampling, custody, and reconstruction to the node's availability surface. Protect against malformed or oversized sidecars, unbounded reconstruction work, peer-resource exhaustion, and correlated peer isolation. Verify sidecar and cell proof material under the active fork rules; a peer's identity or custody claim is not proof of honest service. Maintain peer diversity and monitor sampling / retrieval failures. See [PeerDAS and Data Availability](../07-networking/peer-das-and-data-availability.md).
+
+### Gloas / ePBS (testnet / future fork)
+
+Gloas adds builder bids, payload envelopes, PTC messages, and payload-timeliness / availability decisions. Review signature and bid validation, envelope-to-bid matching, slot deadlines, data availability, payload-status transitions, and builder-payment accounting. A bid is not proof that the payload is available or execution-valid. These rules are not active on Mainnet in the 24 December 2026 snapshot; see [Enshrined PBS](../03-consensus-layer/enshrined-proposer-builder-separation.md) and [Protocol and Fork Status](../protocol-status.md).
+
 ## Security review checklist
 
 - [ ] Engine API is private and JWT-protected.

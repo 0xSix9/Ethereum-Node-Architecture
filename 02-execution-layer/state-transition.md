@@ -22,7 +22,8 @@ After this chapter, you should be able to:
 - explain how ordered transactions produce a block post-state;
 - distinguish stateRoot, transactionsRoot, and receiptsRoot;
 - explain why a reverted transaction can still consume fees and change the sender's nonce;
-- distinguish execution validity from consensus canonicality and finality.
+- distinguish execution validity from consensus canonicality and finality;
+- explain why fork-specific block structures, including BALs, must not be projected onto older forks.
 
 **Prerequisites:** [EVM Overview](evm-overview.md), [Execution State and Storage](state-and-storage.md), transaction fields, gas, and the [Transaction Lifecycle](transaction-lifecycle.md).
 
@@ -131,7 +132,7 @@ flowchart TD
 
 The diagram is deliberately simplified. The actual pre-transaction and post-transaction operations, block fields, and validation sequence depend on the active fork. For example, withdrawals, system operations, requests, blob-related fields, or additional commitment structures may be introduced or changed by upgrades.
 
-### Transaction order is part of the input
+## 5. Transaction order is part of the input
 
 Transactions in a block execute in their committed order. Each transaction sees the state produced by earlier transactions in that block.
 
@@ -139,7 +140,7 @@ For example, if transaction A changes a contract storage slot and transaction B 
 
 This is why transaction ordering can affect application behavior and why the state transition must use the exact ordered transaction list. The EVM result for a fixed transaction and fixed context is deterministic; the set and order of transactions selected by a proposer or builder are separate inputs.
 
-## 5. State changes, rollback, and commit boundaries
+## 6. State changes, rollback, and commit boundaries
 
 It is useful to think about state changes at three nested levels.
 
@@ -151,9 +152,9 @@ It is useful to think about state changes at three nested levels.
 
 This is a conceptual rollback model. A client's implementation may use snapshots, journals, copy-on-write data structures, state diffs, or another mechanism.
 
-A useful implementation-oriented reference is the [Execution Specifications state tracker](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/state_tracker.py). It separates block-level accumulated changes from transaction-level in-flight changes and supports rollback of transaction state. This illustrates one formal model; it does not require every client to use the same internal data structure.
+A useful implementation-oriented reference is the [Execution Specifications state tracker](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/state_tracker.py). It illustrates one fork-specific formal model; it does not require every client to use the same internal data structure.
 
-## 6. Receipts and execution commitments
+## 7. Receipts and execution commitments
 
 After processing a transaction, execution derives a receipt. The receipt includes the execution status, cumulative gas accounting, logs, and related fields as defined by the active transaction/receipt format.
 
@@ -170,11 +171,7 @@ Other fields and commitments may be present depending on the fork, including blo
 
 A root is a cryptographic commitment, not a database snapshot. The stateRoot does not describe how the client stores its database files. It commits to the logical post-state according to the protocol's state encoding.
 
-The block's commitments must match the values derived by executing and processing the block under the applicable rules. A mismatch means the execution payload is invalid.
-
-See [Execution State and Storage](state-and-storage.md) for the structure of the state trie and the distinction between stateRoot, transactionsRoot, and receiptsRoot.
-
-## 7. Gas and fee settlement are not the same as EVM execution
+## 8. Gas and fee settlement are not the same as EVM execution
 
 The EVM meters execution using gas. Transaction and block processing apply the fee rules around that execution.
 
@@ -187,11 +184,19 @@ Under EIP-1559-style fee mechanics:
 
 Blob transactions introduced a separate blob-gas accounting mechanism under EIP-4844. Blob gas is not ordinary EVM execution gas and should not be merged into one undifferentiated quantity.
 
-Further protocol upgrades can change resource accounting and the block fields that commit to it. Therefore, a durable explanation should distinguish the conceptual EVM execution budget from all fork-specific block resource accounting.
+Later forks may alter the accounting model. In particular, the Amsterdam testnet specification includes separate state-creation and state-access pricing changes. Do not apply EIP-8037 / EIP-8038 rules or testnet gas figures to pre-Amsterdam Mainnet blocks. See [Protocol and Fork Status](../protocol-status.md).
 
-References: [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) and [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844).
+## 9. Block-Level Access Lists and execution strategy
 
-## 8. Worked scenario: a contract writes and then reverts
+The Amsterdam execution specification introduces a protocol-defined Block-Level Access List (BAL). It records block-level account and storage access information and related post-transaction values, enabling clients to identify dependencies and parallelize safe work.
+
+A BAL does not change the block's committed transaction order or permit a client to expose a state that differs from the fork's deterministic transition. Parallel execution is an implementation strategy constrained by the BAL and all other observable dependencies.
+
+At the 24 December 2026 snapshot, this is Glamsterdam testnet / future-Mainnet behavior, not the active Mainnet payload format.
+
+See [Block-Level Access Lists and Parallel Execution](block-access-lists-and-parallel-execution.md) and [the BAL diagram](../diagrams/block-access-lists-and-parallel-execution.md).
+
+## 10. Worked scenario: a contract writes and then reverts
 
 Consider a contract whose top-level function performs these operations:
 
@@ -212,7 +217,7 @@ The result is:
 
 This is a hypothetical execution trace, not a claim about a particular on-chain transaction.
 
-## 9. Execution validity is not consensus finality
+## 11. Execution validity is not consensus finality
 
 The Execution Layer determines whether the execution payload is valid relative to its parent execution state and the active execution rules.
 
@@ -229,7 +234,7 @@ A valid execution payload is not, by itself, evidence that its containing Beacon
 
 See [Fork Choice and Gasper](../03-consensus-layer/fork-choice.md), [Finality](../03-consensus-layer/finality.md), and [Engine API Workflows](../05-client-communication/engine-api-workflows.md).
 
-## 10. Security and developer implications
+## 12. Security and developer implications
 
 ### Smart Contract Developer
 
@@ -246,10 +251,11 @@ See [Fork Choice and Gasper](../03-consensus-layer/fork-choice.md), [Finality](.
 - Verify that clients derive the same state root and receipt commitments for the same valid inputs.
 - Investigate fork-specific changes to gas/resource accounting and account semantics.
 - Treat transaction order and block context as inputs to the execution result, not as properties chosen by the EVM itself.
+- When reviewing parallel execution, verify that the access/dependency model preserves all sequentially observable behavior.
 
 ## Summary
 
-The state transition is the deterministic process that derives an execution block's post-state and commitments from its parent state, ordered transactions, block context, and fork rules. Transaction validity determines whether a transaction can be included; EVM success determines the top-level execution outcome. A reverted execution can still leave transaction-level nonce and fee effects. The resulting execution commitments are then evaluated separately from Consensus Layer fork choice and finality.
+The state transition derives an execution block's post-state and commitments from its parent state, ordered transactions, block context, and fork rules. Transaction validity determines whether a transaction can be included; EVM success determines the top-level execution outcome. A reverted execution can still leave transaction-level nonce and fee effects. Fork-specific additions such as BALs can change how clients compute the same deterministic result, but they do not change the need to validate the correct fork rules.
 
 ## Check your understanding
 
@@ -258,18 +264,21 @@ The state transition is the deterministic process that derives an execution bloc
 3. Why must transactions be executed in their committed block order?
 4. What does receiptsRoot prove that stateRoot does not?
 5. Why is a valid execution payload not sufficient to prove finality?
+6. Why does a BAL not allow a client to reorder transactions arbitrarily?
 
 ## Primary sources
 
 - [Ethereum Execution Specifications](https://github.com/ethereum/execution-specs)
-- [Execution Specifications — Amsterdam block processing (pinned snapshot)](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/fork.py)
-- [Execution Specifications — Transaction state tracking (pinned snapshot)](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/state_tracker.py)
-- [Execution Specifications — EVM interpreter (pinned snapshot)](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/vm/interpreter.py)
+- [Execution Specifications — Amsterdam block processing, pinned snapshot](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/fork.py)
+- [Execution Specifications — Transaction state tracking, pinned snapshot](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/state_tracker.py)
+- [Execution Specifications — EVM interpreter, pinned snapshot](https://github.com/ethereum/execution-specs/blob/a7c0f8f66608c9c4d0f0a77a03abfdb3754adb58/src/ethereum/forks/amsterdam/vm/interpreter.py)
 - [EIP-140 — REVERT](https://eips.ethereum.org/EIPS/eip-140)
 - [EIP-658 — Receipt Status](https://eips.ethereum.org/EIPS/eip-658)
 - [EIP-1559 — Fee Market](https://eips.ethereum.org/EIPS/eip-1559)
 - [EIP-4844 — Blob Gas](https://eips.ethereum.org/EIPS/eip-4844)
-- [EIP-7702 — Set Code for EOAs](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-7928 — Block-Level Access Lists](https://eips.ethereum.org/EIPS/eip-7928)
+- [EIP-8037 — State Creation Gas Cost Increase](https://eips.ethereum.org/EIPS/eip-8037)
+- [EIP-8038 — State-Access Gas Cost Update](https://eips.ethereum.org/EIPS/eip-8038)
 - [Execution APIs](https://github.com/ethereum/execution-apis)
 
-**Versioning note:** the pinned Execution Specifications snapshot illustrates one fork-specific formal model. The pre-/post-transaction steps, accounting fields, and validation details must be checked against the active fork and execution-payload version for the chain being studied.
+**Versioning note:** the pinned Amsterdam Execution Specifications snapshot illustrates a fork-specific formal model. Pre-/post-transaction steps, gas accounting, BAL fields, and validation details must be checked against the active fork and execution-payload version for the chain being studied.

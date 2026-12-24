@@ -1,6 +1,6 @@
 # Block Production Flow
 
-This diagram separates local payload construction from the optional external builder path. The paths do not have identical signing order.
+This diagram separates local payload construction from the optional external builder path in the pre-Gloas Mainnet model. The paths do not have identical signing order. Gloas / ePBS adds a distinct protocol-level bid / reveal / PTC path; see [Enshrined PBS — Gloas](enshrined-pbs-gloas.md). It is not the current Mainnet proposal model in the 24 December 2026 snapshot.
 
 ```mermaid
 flowchart TD

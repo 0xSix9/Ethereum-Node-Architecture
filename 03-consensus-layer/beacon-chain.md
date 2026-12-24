@@ -26,7 +26,13 @@ Do not confuse the Beacon state root with the execution state root. They commit 
 
 ## Relationship to the Execution Layer
 
-The CL obtains the execution payload from the block and coordinates with the EL to validate it. For local proposals, the CL can request a payload build from the EL. This coordination happens through the Engine API, not through the consensus P2P gossip protocol.
+The CL obtains the execution payload from the Beacon block under the active fork's block format and coordinates with the EL to validate it. For local proposals, the CL can request a payload build from the EL. This coordination happens through the Engine API, not through the consensus P2P gossip protocol.
+
+## Data availability and fork-specific payload containers
+
+Since Fusaka, PeerDAS distributes extended blob data as columns on consensus-network subnets. The CL processes data-column sidecars and data-availability information under the Fulu rules; this is distinct from the EL's execution validation. See [PeerDAS and Data Availability](../07-networking/peer-das-and-data-availability.md).
+
+Gloas changes the payload workflow: the Beacon block carries a signed execution payload bid and the corresponding payload envelope is revealed later, with PTC observations and fork-choice payload status. This is a Glamsterdam testnet / future-Mainnet model, not the active Mainnet block format in the 24 December 2026 snapshot. See [Enshrined PBS](enshrined-proposer-builder-separation.md) and [Protocol and Fork Status](../protocol-status.md).
 
 ## Sources
 

@@ -30,6 +30,8 @@ The three central method families used in payload validation and construction ar
 
 ### Method-version history
 
+> **Fork-status warning:** This table records method definitions present in the pinned Execution APIs snapshot. It includes Amsterdam and Bogota versions that belong to future-fork specifications; it is **not** a Mainnet capability matrix. At the 24 December 2026 snapshot, Amsterdam / Gloas is active on Sepolia and Hoodi but not Mainnet. Check the paired clients' engine_exchangeCapabilities result and the active chain fork before selecting a method. See [Protocol and Fork Status](../protocol-status.md).
+
 Engine API method versions are independent: a version change to one method does not imply that other methods receive the same version number. The following versions are defined in the fork-specific documents in [`ethereum/execution-apis`](https://github.com/ethereum/execution-apis/tree/074c220c6a19b89f5c75642c23a44e036c35a60c/src/engine), inspected at commit [`074c220`](https://github.com/ethereum/execution-apis/commit/074c220c6a19b89f5c75642c23a44e036c35a60c) (15 December 2026). This is a specification history, not a claim that every version is supported by every client or active on Mainnet at the same time.
 
 | Method family | Versions defined in the inspected specification |

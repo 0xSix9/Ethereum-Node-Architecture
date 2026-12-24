@@ -8,6 +8,8 @@ This chapter follows a signed Ethereum transaction through the execution layer a
 
 A transaction being accepted by one node's transaction pool is not the same as being included in a block, accepted by consensus, or finalized.
 
+> **Fork scope:** The wallet-to-txpool and execution-validity concepts remain useful across forks, but the Beacon proposal / payload embedding path is fork-dependent. The flow in this chapter is the current Mainnet model in the 24 December 2026 snapshot. Under Gloas / ePBS, the Beacon block carries a signed payload bid and the payload envelope is revealed later. See [Protocol and Fork Status](../protocol-status.md) and [Enshrined PBS](../03-consensus-layer/enshrined-proposer-builder-separation.md).
+
 ## 1. Creation and submission
 
 A wallet constructs a transaction request, obtains the necessary network parameters (for example, chain ID and fee information), and signs the encoded transaction. The signed transaction is submitted to an Execution Client, commonly through `eth_sendRawTransaction`.
