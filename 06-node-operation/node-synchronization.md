@@ -1,17 +1,21 @@
 # Node Synchronization
 
-Sync فرایندی است که طی آن نود داده‌های لازم را دریافت می‌کند تا به وضعیت معتبر و جاری برسد.
+Synchronization is the process through which a node obtains the data it needs to reach a valid, up-to-date network state.
 
-## همگام‌سازی دو لایه
-- Execution Client داده‌های بلاک و state اجرایی را همگام می‌کند.
-- Consensus Client داده‌های Beacon Chain و وضعیت اجماع را همگام می‌کند.
+## Synchronizing the Two Layers
 
-روش‌های sync میان کلاینت‌ها متفاوت‌اند؛ برای مثال نام‌ها و رفتار حالت‌هایی مانند snap sync یا checkpoint sync را باید در مستندات همان کلاینت بررسی کرد.
+- The Execution Client synchronizes execution blocks and execution state.
+- The Consensus Client synchronizes Beacon Chain data and consensus state.
 
-## عوامل مؤثر
-- CPU، RAM و نوع دیسک
-- کیفیت و پایداری اتصال شبکه
-- حجم داده و تاریخچه موردنیاز
-- نسخه کلاینت و تنظیمات pruning
+Synchronization methods differ between clients. Names and behaviors of modes such as snap sync or checkpoint sync should be verified in the documentation for the specific client.
 
-منبع: [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
+## Factors That Affect Synchronization
+
+- CPU, RAM, and storage device performance
+- Network quality and connection stability
+- Data volume and required historical range
+- Client version and pruning configuration
+
+## Reference
+
+- [Ethereum Nodes and Clients](https://ethereum.org/en/developers/docs/nodes-and-clients/)
