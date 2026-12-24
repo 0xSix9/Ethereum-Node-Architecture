@@ -1,21 +1,21 @@
 # What Is an Ethereum Node?
 
-## تعریف
+## Definition
 
-یک Ethereum node نرم‌افزاری است که با شبکه اتریوم ارتباط برقرار می‌کند، داده‌های بلاک‌چین را دریافت و اعتبارسنجی می‌کند و بر اساس قوانین پروتکل، وضعیت زنجیره را دنبال می‌کند. نودها به کاربران و برنامه‌ها امکان می‌دهند بدون اعتماد کامل به یک سرویس متمرکز، وضعیت شبکه را بررسی کنند.
+An Ethereum node is software that connects to the Ethereum network, receives and validates blockchain data, and follows the chain according to the protocol rules. Nodes allow users and applications to inspect network state without placing complete trust in a centralized service.
 
-## مسئولیت‌های اصلی
+## Core Responsibilities
 
-- دریافت و انتشار داده‌های شبکه، مانند بلاک‌ها و تراکنش‌ها.
-- اعتبارسنجی داده‌ها بر اساس قواعد پروتکل.
-- نگهداری یا بازسازی وضعیت زنجیره، متناسب با نوع همگام‌سازی و تنظیمات نود.
-- ارائه API برای کیف‌پول‌ها، dAppها، ابزارهای زیرساختی و اپراتورها.
-- در معماری پس از The Merge، مشارکت در هر دو بخش اجرای تراکنش و اجماع از طریق کلاینت‌های مرتبط.
+- Receive and propagate network data, including blocks and transactions.
+- Validate data according to the protocol rules.
+- Store or reconstruct blockchain state according to the node's synchronization mode and configuration.
+- Expose APIs to wallets, dApps, infrastructure tools, and node operators.
+- In the post-Merge architecture, participate in both transaction execution and consensus through the relevant clients.
 
-## نود با Validator یکی نیست
+## A Node Is Not the Same as a Validator
 
-هر Validator برای انجام وظایف اعتبارسنجی به زیرساخت نود متکی است؛ اما هر نود الزاماً Validator نیست. اجرای یک Full Node به‌تنهایی به معنی سپرده‌گذاری ETH یا مشارکت در پیشنهاد و تأیید بلاک‌ها نیست.
+A validator relies on node infrastructure to perform its duties, but not every node is a validator. Running a Full Node does not, by itself, require staking ETH or participating in block proposals and attestations.
 
-## مسیر مطالعه
+## Where to Go Next
 
-ابتدا [نمای کلی معماری](node-architecture.md) را بخوانید، سپس تفاوت انواع نود را در [node types](node-types.md) بررسی کنید.
+Start with the [Node Architecture](node-architecture.md) overview, then compare the different [Node Types](node-types.md).
