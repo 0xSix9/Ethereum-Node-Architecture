@@ -12,4 +12,4 @@ flowchart TD
   H --> I[Checkpoint finality over time]
 ```
 
-نمودار مفهومی است و تمام مراحل builderها، relayها و جزئیات نسخه‌های پروتکل را نمایش نمی‌دهد.
+This is a conceptual diagram. It does not show every builder, relay, or protocol-version-specific step.
