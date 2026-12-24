@@ -23,10 +23,6 @@ Do not treat every missed attestation, missed proposal, or ordinary downtime eve
 
 Activation and exit are rate-limited to control changes in the validator set. Queue duration depends on network conditions and protocol-defined churn calculations. Avoid quoting a fixed wait time or validator-per-epoch number without naming the fork, current state, and source.
 
-## Slashing and forced exits
-
-Certain protocol-defined offenses can result in slashing and forced exit. The exact slashable conditions are specified in the consensus transition rules. Operators must prevent concurrent validator instances from signing conflicting data.
-
 ## Key custody
 
 - Keep signing and withdrawal credentials distinct.

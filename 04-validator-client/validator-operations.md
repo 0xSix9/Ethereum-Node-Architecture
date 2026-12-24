@@ -34,10 +34,9 @@ Remote signing can improve key isolation but creates a privileged network servic
 
 ## Incident response
 
-If signing safety is uncertain, prioritize preventing conflicting signatures over maximizing one missed duty. Follow the chosen client and signer documentation for safe shutdown, recovery, and slashing-protection procedures.
+If signing safety is uncertain, prioritize preventing conflicting signatures over maximizing one missed duty. Isolate the potentially duplicated signer, preserve logs and slashing-protection state, identify which keys and instances may have signed, and follow the selected client/signer's documented recovery process.
 
-## Incident response and migration safety
-
+Before migration or failover:
 If signing safety is uncertain, prioritize preventing conflicting signatures over maximizing one missed duty. Isolate the potentially duplicated signer, preserve logs and slashing-protection state, identify which keys and instances may have signed, and follow the selected client/signer's documented recovery process.
 
 Before migration or failover:
