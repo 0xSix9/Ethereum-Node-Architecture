@@ -17,14 +17,15 @@ DeFi application design and smart-contract auditing are outside the repository's
 
 ## Start here
 
-1. [Learning Path](learning-path.md) — dependency-aware route from fundamentals to advanced internals.
-2. [What Is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md) — node, client, execution, consensus, and validator terminology.
-3. [Node Architecture](01-node-overview/node-architecture.md) — the post-Merge component model and interfaces.
-4. [Execution Layer](02-execution-layer/execution-layer-overview.md) — transactions, EVM execution, state, and storage.
-5. [Consensus Layer](03-consensus-layer/consensus-layer-overview.md) — Beacon Chain, Proof of Stake, fork choice, and finality.
-6. [Networking](07-networking/overview.md) — the distinct execution and consensus P2P networks.
-7. [Client Communication](05-client-communication/engine-api.md) — Engine API, Execution JSON-RPC, and Beacon API.
-8. [Node Operations](06-node-operation/node-synchronization.md) — synchronization, data retention, security, and monitoring.
+1. [What Is an Ethereum Node?](01-node-overview/what-is-an-ethereum-node.md) — establish the difference between a node, client, and validator.
+2. [Architecture Overview Map](diagrams/node-architecture.md) — **the visual starting point**: numbered reading order, API and P2P boundaries, legend, and two learning tracks.
+3. [Node Architecture](01-node-overview/node-architecture.md) — read the written explanation of EL, CL, validator software, and their interfaces.
+4. [Learning Path](learning-path.md) — choose the general dependency-aware route or a focused Smart Contract Developer / Smart Contract Security Researcher track.
+5. [Execution Layer](02-execution-layer/execution-layer-overview.md) — transactions, EVM execution, state, and storage.
+6. [Consensus Layer](03-consensus-layer/consensus-layer-overview.md) — Beacon Chain, Proof of Stake, fork choice, and finality.
+7. [Networking](07-networking/overview.md) — the distinct execution and consensus P2P networks.
+8. [Client Communication](05-client-communication/engine-api.md) — Engine API, Execution JSON-RPC, and Beacon API.
+9. [Node Operations](06-node-operation/node-synchronization.md) — synchronization, data retention, security, and monitoring.
 
 ## Repository map
 
@@ -37,7 +38,7 @@ DeFi application design and smart-contract auditing are outside the repository's
 | `05-client-communication/` | Engine API, its workflows, JSON-RPC, and Beacon API |
 | `06-node-operation/` | Synchronization, full/archive/light clients, security, and operations |
 | `07-networking/` | Execution and consensus networking, discovery, gossip, and peer management |
-| `diagrams/` | Focused diagrams for architecture and protocol workflows |
+| `diagrams/` | The canonical architecture map plus focused diagrams for protocol workflows |
 | `references/` | Primary specifications, official documentation, and client implementations |
 
 ## The post-Merge mental model
@@ -48,7 +49,7 @@ A **Validator Client (VC)** is additional software used by operators who run val
 
 ## How to use this repository
 
-Read topics in dependency order, inspect the cited specification sections, then compare the protocol description with at least one real client implementation. Use diagrams to understand boundaries and message flow; do not treat a simplified diagram as a complete state machine.
+Use the [Architecture Overview Map](diagrams/node-architecture.md) to identify the major components and boundaries. Then follow the [Learning Path](learning-path.md), inspect the cited specification sections, and compare the protocol description with at least one real client implementation. Use focused diagrams to understand detailed boundaries and message flows; do not treat a simplified diagram as a complete state machine.
 
 For terminology, see the [Glossary](glossary.md). For the documentation and review standard, see [Contributing](CONTRIBUTING.md).
 

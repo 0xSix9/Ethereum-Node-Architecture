@@ -1,76 +1,74 @@
 # Ethereum Node Architecture
 
-## Purpose
+## Start with the architecture map
 
-This document establishes the component boundaries of a post-Merge Ethereum node. It is a map for the more detailed execution, consensus, networking, API, and operations chapters.
+Begin with the [Ethereum Node Architecture — Overview Map](../diagrams/node-architecture.md). It is the canonical high-level diagram for this repository and includes a numbered reading route, a visual legend, trust-boundary notes, and two focused learning paths.
 
-**Prerequisites:** basic blockchain concepts, transactions, and peer-to-peer networking.
+Read the numbered regions as a **learning sequence**, not as a chronological runtime pipeline. The diagram intentionally separates the Execution Layer (EL), Consensus Layer (CL), Validator Client (VC), Engine API, and the two P2P networks.
+
+## Purpose and prerequisites
+
+This chapter establishes the component boundaries of a post-Merge Ethereum node. It is the conceptual reference for the detailed execution, consensus, networking, API, validator, and node-operation chapters.
+
+**Prerequisites:** basic blockchain concepts, transactions, hashes, signatures, and peer-to-peer networking.
 
 ## Core components
 
-A standard Ethereum node combines two independently implemented clients:
+A standard post-Merge node needs an Execution Client and a Consensus Client to follow Ethereum's chain:
 
-1. **Execution Client (EL):** maintains the execution-layer chain data and state, validates and executes transactions, manages a local transaction pool, and exposes execution interfaces.
-2. **Consensus Client (CL):** follows the Beacon Chain, processes consensus messages, runs fork choice, tracks justified/finalized checkpoints, and coordinates execution through the Engine API.
-3. **Validator Client (VC), optional:** used by validator operators to obtain duties and sign validator messages. It is not required for a non-validator node.
+1. **Execution Client (EL):** maintains execution-layer chain data and state, applies transaction and EVM rules, manages a local transaction pool, exchanges execution data with peers, exposes Execution JSON-RPC, and builds or validates execution payloads.
+2. **Consensus Client (CL):** follows the Beacon Chain, processes consensus blocks and attestations, maintains consensus state, runs fork choice, tracks justified/finalized checkpoints, exposes the Beacon API, and coordinates execution through the Engine API.
+3. **Validator Client (VC), optional:** used by operators who participate as validators. It manages validator duties and signing-key access and signs validator messages. It is not a third consensus layer, and a non-validator node does not need active validator keys.
 
-This separation is architectural, not a division into two independent blockchains. The consensus layer determines which Beacon Chain block is the head; its execution payload is checked by the execution layer. The clients must agree on the execution validity of the payload before a node can safely treat the block as fully valid.
+The EL and CL are distinct protocol clients, not two independent application blockchains. A Beacon block carries an execution payload. The CL applies consensus rules and uses the EL to determine execution validity; the EL does not independently choose the canonical Beacon Chain head or finalize checkpoints.
 
-## Interfaces: three APIs with different trust boundaries
+## Interfaces and trust boundaries
 
-| Interface | Consumer | Main purpose | Typical exposure |
+| Interface | Provider | Main consumers | Purpose and trust boundary |
 |---|---|---|---|
-| Execution JSON-RPC | Wallets, dApps, developer tools | Query execution data and submit signed transactions | Controlled local or authenticated application access |
-| Beacon API | Operators, validator clients, monitoring tools | Query consensus state and submit validator-related messages | Controlled local or authenticated access |
-| Engine API | CL ↔ EL | Coordinate fork choice, payload construction, and payload validation | Private, authenticated inter-client interface |
+| Execution JSON-RPC | EL | Wallets, dApps, scripts, developer tools | Execution queries, simulation, and signed transaction submission. Treat responses as statements from the RPC provider unless independently verified. |
+| Beacon API | CL | Operators, monitoring systems, validator software, supported applications | Consensus queries and supported validator-related operations. Restrict privileged endpoints and trusted callers. |
+| Engine API | EL, consumed by the local CL | The paired local CL and EL | Authenticated inter-client coordination for fork-choice updates, payload construction, and payload validation. It is a privileged local RPC boundary, not a public dApp API or P2P protocol. |
 
-The Engine API uses a separate namespace and authentication mechanism from ordinary execution JSON-RPC. It is not the API that wallets use to submit transactions.
+The Engine API specification requires JWT authentication. Authentication does not replace network isolation: the Engine API should remain private and reachable only by the intended client pair.
 
-## P2P boundaries
+## Distinct validity responsibilities
 
-The two clients also join different peer networks:
+- **Execution validity:** the EL applies fork-specific transaction, EVM, state-transition, and execution-payload rules.
+- **Consensus validity:** the CL applies Beacon block, attestation, state-transition, fork-choice, and finality rules.
+- **Application observations:** an RPC provider may report inclusion, a current head, a safe head, or finality. These are not interchangeable guarantees.
 
-- The **execution client** exchanges execution-layer data, including transactions and execution-chain synchronization data, using the execution networking stack.
-- The **consensus client** exchanges Beacon Chain blocks, attestations, and other consensus messages using the consensus networking stack.
+A signed Beacon block is not automatically execution-valid. An execution-valid payload is not, by itself, enough to establish that its containing Beacon block is the canonical or finalized chain. The CL processes execution status together with consensus state; exact import and fork-choice behavior depends on the active fork and client state.
 
-A machine may therefore have two independent peer sets. Do not draw one generic P2P network connected to the combined node. See [Networking Overview](../07-networking/overview.md).
+## Two separate P2P networks
 
-## Architecture diagram
+The two clients participate in different peer networks:
 
-```mermaid
-flowchart TB
-  APP[Wallets / dApps / Operator tools]
-  VC[Validator Client - optional]
+- The **execution network** exchanges transactions and execution-chain data through the execution networking stack.
+- The **consensus network** exchanges Beacon blocks, attestations, and other consensus objects through the consensus networking stack.
 
-  subgraph NODE[One Ethereum node deployment]
-    subgraph EL[Execution client process]
-      EVM[EVM execution]
-      STATE[Execution state and database]
-      TXPOOL[Local transaction pool]
-      ELP2P[Execution P2P]
-    end
-    subgraph CL[Consensus client process]
-      BEACON[Beacon Chain processing]
-      FC[Fork choice and finality]
-      CLP2P[Consensus P2P]
-    end
-    EL <-->|Engine API - authenticated local RPC| CL
-    VC <-->|Beacon API / client-specific validator interface| CL
-  end
+A machine can therefore maintain two independent peer sets. The Engine API connects the local EL and CL only; it does not gossip data between different Ethereum nodes.
 
-  APP -->|Execution JSON-RPC| EL
-  APP -->|Beacon API| CL
-  ELP2P <-->|Execution peers| EN[Execution peer network]
-  CLP2P <-->|Consensus peers| CN[Consensus peer network]
-```
+## Implementation and deployment boundaries
 
-## What the diagram intentionally omits
+Protocol specifications define required behavior; they do not prescribe one universal internal database, process layout, cache, thread model, or deployment topology. Physical storage, pruning, RPC exposure, and optional validator integration vary by client and configuration.
 
-A production deployment may include separate validator signers, remote signing services, MEV-Boost, relays, monitoring agents, multiple execution clients, or multiple consensus clients. Those are deployment choices, not all mandatory protocol components. The exact Engine API methods and payload fields depend on the active fork and specification version.
+The VC is shown separately in the overview map to make its signing role and key boundary explicit. Some client distributions package validator software with the consensus client, while other deployments separate it. External builders, relays, remote signers, and monitoring agents are optional ecosystem or operational components, not mandatory parts of every node.
 
 ## Further reading
 
 - [What Is an Ethereum Node?](what-is-an-ethereum-node.md)
+- [Architecture Overview Map](../diagrams/node-architecture.md)
+- [Execution Layer Overview](../02-execution-layer/execution-layer-overview.md)
+- [Consensus Layer Overview](../03-consensus-layer/consensus-layer-overview.md)
 - [Engine API](../05-client-communication/engine-api.md)
 - [Networking Overview](../07-networking/overview.md)
-- [Ethereum's official node architecture](https://ethereum.org/en/developers/docs/nodes-and-clients/node-architecture/)
+- [Node Security](../06-node-operation/node-security.md)
+
+## Primary sources
+
+- [Ethereum.org — Node Architecture](https://ethereum.org/en/developers/docs/nodes-and-clients/node-architecture/)
+- [Execution APIs — Engine API](https://github.com/ethereum/execution-apis/tree/main/src/engine)
+- [Execution APIs — Engine API authentication](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)
+- [Consensus Specifications](https://github.com/ethereum/consensus-specs)
+- [Ethereum Network Specifications](https://github.com/ethereum/network-specs)
